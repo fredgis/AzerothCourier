@@ -20,12 +20,11 @@ A goblin spilled ale on the mail at the Dalaran Post Office. The addresses are g
 
 <p align="center">
   <a href="https://fredgis.github.io/AzerothCourier/trailer.mp4">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/desk-en.webp">
-      <img src="media/journey-en.webp" width="100%" alt="Watch a delivery to Thunder Bluff lead to Pip’s invisible ink, the postal atlas, a torn chart and a vault with three turning wheels.">
-    </picture>
+    <img src="media/gameplay-en.webp" width="100%" alt="Play the recording, starting at the desk with a letter bound for Dalaran.">
+    <br><b>▶ Watch four deliveries with in-game sound · 2:50</b>
   </a>
-  <br><a href="https://fredgis.github.io/AzerothCourier/trailer.mp4"><b>Watch the trailer with sound</b></a> · 27 seconds · 1080p stereo · <a href="media/desk-en.webp">View the desk</a>
+  <br>One continuous take at normal speed · 1080p stereo · <a href="media/desk-en.webp">Desk screenshot</a>
+  <br><sub><a href="https://fredgis.github.io/AzerothCourier/trailer.mp4#t=20">0:20 The 17th Letter</a> · <a href="https://fredgis.github.io/AzerothCourier/trailer.mp4#t=106">1:46 The Crossroads</a> · <a href="https://fredgis.github.io/AzerothCourier/trailer.mp4#t=121">2:01 Postal atlas</a></sub>
 </p>
 
 **First day at the post office?** Choose **Tutorial** or press <kbd>T</kbd> to deliver a practice letter and reveal a secret message. Skip it or replay it from the guide at any time. It costs no flights and leaves your route and score untouched.

@@ -20,12 +20,11 @@ Un gobelin a renversé sa chope sur le courrier de Dalaran. Les adresses ont dis
 
 <p align="center">
   <a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4">
-    <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="media/desk-fr.webp">
-      <img src="media/journey-fr.webp" width="100%" alt="Une livraison aux Pitons-du-Tonnerre mène à l’encre invisible de Pip, à l’atlas postal, à une carte déchirée et aux trois roues du coffre.">
-    </picture>
+    <img src="media/gameplay-fr.webp" width="100%" alt="Lire la partie enregistrée, du premier pli pour Forgefer à la découverte du premier indice dans les Tarides.">
+    <br><b>▶ Voir quatre livraisons avec le son du jeu · 2:55</b>
   </a>
-  <br><a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4"><b>Voir la bande-annonce avec le son</b></a> · 27 secondes · 1080p stéréo · <a href="media/desk-fr.webp">Voir le bureau</a>
+  <br>Une seule prise à vitesse normale · 1080p stéréo · <a href="media/desk-fr.webp">Capture du bureau</a>
+  <br><sub><a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4#t=20">0:20 Le 17e pli</a> · <a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4#t=67">1:07 Orgrimmar</a> · <a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4#t=112">1:52 La Croisée</a> · <a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4#t=127">2:07 Atlas postal</a></sub>
 </p>
 
 **Premier jour à la poste ?** Choisis **Tutoriel** ou appuie sur <kbd>T</kbd> pour livrer une lettre d’essai et révéler un message secret. Tu peux passer le tutoriel ou le relancer depuis le grimoire. Ta tournée, ton score et tes vols restent intacts.
