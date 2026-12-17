@@ -1,0 +1,31 @@
+THE AZEROTH COURIER
+An unofficial fan game, not affiliated with Blizzard Entertainment.
+World of Warcraft, Azeroth and the place names belong to their respective owners.
+The letters, illustrations, props, score and sound effects were made for this game.
+Seventeen original scenes were generated with MiniMax H3 Max, H3 Max Turbo, LTX 2.5 Pro and Fast via fal on Microsoft Foundry. These are original interpretations, not official game footage. Silent loops edited with FFmpeg.
+Stereo mix: stereo WAV instruments (44.1 kHz, 16 or 24 bits) and synthesized effects, mixed at 48 kHz, delivered as 24-bit FLAC with a 320 kb/s MP3 fallback.
+Original score: La Veille des coursiers. CC0 samples from Versilian Studios Chamber Orchestra 2, Community Edition, by Sam Gossner and Simon Dalzell, edited by Elan Hickler / Soundemote. CC0 wood and leather textures by Poly Haven.
+Tabler Icons: MIT. Cinzel, New Rocker, IM FELL English and Marck Script: SIL Open Font License. Sources and license links below.
+
+LE COURRIER D’AZEROTH
+Jeu de fans gratuit et non officiel, sans affiliation avec Blizzard Entertainment.
+World of Warcraft, Azeroth et les noms de lieux appartiennent à leurs titulaires respectifs.
+
+Les lettres, les panoramas, les accessoires et les effets sonores ont été créés pour ce jeu.
+Paysages en mouvement : dix-sept scènes originales générées à partir de descriptions avec les modèles MiniMax H3 Max, H3 Max Turbo, LTX 2.5 Pro et Fast via fal sur Microsoft Foundry. Montage en boucles muettes avec FFmpeg. Ces paysages sont des interprétations, pas des captures du jeu officiel.
+Mixage stéréo : instruments WAV stéréo (44,1 kHz, 16 ou 24 bits) et bruitages de synthèse, mixés à 48 kHz et livrés en FLAC 24 bits. Format de secours : MP3 à 320 kb/s.
+La musique « La Veille des coursiers » est une composition originale, pas un extrait de la bande originale du jeu vidéo.
+
+Sources sous licence CC0 1.0 : https://creativecommons.org/publicdomain/zero/1.0/
+Timbres : Versilian Studios Chamber Orchestra 2, Community Edition.
+Enregistrements de Sam Gossner et Simon Dalzell, découpe par Elan Hickler / Soundemote.
+https://github.com/sgossner/VSCO-2-CE
+Matières bois et cuir : Poly Haven, Wood Table Worn et Brown Leather.
+https://polyhaven.com/a/wood_table_worn
+https://polyhaven.com/a/brown_leather
+
+Pictogrammes : Tabler Icons, licence MIT (icons/LICENSE.txt).
+https://github.com/tabler/tabler-icons
+Polices : Cinzel, New Rocker, IM FELL English et Marck Script, SIL Open Font License.
+Les licences individuelles se trouvent dans le dossier fonts.
+https://github.com/google/fonts

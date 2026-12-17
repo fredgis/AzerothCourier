@@ -1,0 +1,110 @@
+.agrandir { --dessin: url('icons/arrows-maximize.svg'); }
+.lire { --dessin: url('icons/player-play.svg'); }
+.pause { --dessin: url('icons/player-pause.svg'); }
+
+/* Le premier photogramme reste sous le film pendant l'initialisation du décodeur. */
+.film {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .24s ease;
+}
+.film.pret { opacity: 1; }
+
+#cinema {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: var(--lumiere);
+  background: #090710;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+#ecran, #ecran > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.projection {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: max(2.7svh, env(safe-area-inset-top)) 3.6vw 5svh;
+  background: linear-gradient(#070611e6, #0b061791 56%, transparent);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 22px);
+}
+#lieu {
+  margin: 0 auto 0 0;
+  color: var(--lumiere);
+  font: 700 clamp(20px, 2.45vw, 44px)/1.16 var(--gravure);
+  text-shadow: 0 2px 4px #140805;
+}
+#pellicule {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 6svh 3.6vw max(3.2svh, env(safe-area-inset-bottom));
+  display: grid;
+  justify-content: safe center;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(53px, 4.9vw, 112px);
+  gap: clamp(5px, .5vw, 12px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  background: linear-gradient(transparent, #070611cf 45%, #090710);
+}
+#pellicule button {
+  position: relative;
+  border-radius: 5px;
+  border: 2px ridge #b88847;
+  background: var(--froid);
+  min-height: 44px;
+  aspect-ratio: 1.66;
+  width: 100%;
+  min-width: 0;
+  transition: transform .18s ease, opacity .18s ease;
+}
+#pellicule img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+#pellicule button:not(:hover, :focus-visible, [aria-pressed="true"]) { opacity: .68; }
+#pellicule button[aria-pressed="true"] {
+  transform: translateY(-6px);
+  border-color: var(--lumiere);
+  box-shadow: 0 0 0 2px #bb701a, 0 0 14px #ffbe4f8a;
+}
+#pellicule button[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 5px);
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  background: var(--or);
+  border: 1px solid #693912;
+}
+@media (orientation: portrait) {
+  #cinema[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: safe center;
+    gap: 2.5svh;
+    background: linear-gradient(#080713a6, #0c071ae8), var(--bureau) center / cover;
+    overflow-y: auto;
+  }
+  #cinema .projection, #pellicule { position: relative; background: none; }
+  #cinema .projection { padding-bottom: 0; order: -1; }
+  #lieu { font-size: clamp(19px, 5.2vw, 31px); }
+  .projection .commande { width: max(44px, 8vw); }
+  #ecran { position: relative; flex: none; height: min(56.25vw, 46svh); background: #090710; }
+  #pellicule { padding-top: 0; display: flex; flex-wrap: wrap; gap: 12px 2vw; }
+  #pellicule button { width: 17.4%; aspect-ratio: 1.5; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  #pellicule { padding: 4svh 2vw 8px; }
+  .projection { padding-top: 6px; }
+  #lieu { font-size: clamp(17px, 3vw, 22px); }
+  .projection .commande { width: 44px; }
+}

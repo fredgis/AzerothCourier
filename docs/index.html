@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a100d">
+  <meta name="description" content="Deliver 16 mystery letters across Azeroth. Fly through magic rings to earn hints, with three flights per route.">
+  <title>The Azeroth Courier | Dalaran Post Office</title>
+  <link rel="icon" href="art/sceau.png" type="image/png">
+  <link rel="preload" as="image" href="video/tarides.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="art/mobile/parchemin.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="art/parchemin.webp" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cinema.css">
+  <link rel="stylesheet" href="vol.css">
+  <script defer src="lettres.js"></script>
+  <script defer src="letters.js"></script>
+  <script defer src="langues.js"></script>
+  <script defer src="sons.js"></script>
+  <script defer src="cinema.js"></script>
+  <script defer src="vol.js"></script>
+  <script defer src="jeu.js"></script>
+</head>
+<body>
+  <div class="bureau" aria-hidden="true">
+    <div id="fenetre"></div>
+    <div class="gauche">
+      <div class="flamme grande"></div>
+      <div class="flamme petite"></div>
+    </div>
+    <div class="droite"></div>
+  </div>
+
+  <main>
+    <header class="entete">
+      <h1>
+        <picture>
+          <source media="(max-width: 767px)" srcset="art/mobile/enseigne-en.webp">
+          <img src="art/enseigne-en.webp" alt="The Azeroth Courier" width="1950" height="334" fetchpriority="high">
+        </picture>
+      </h1>
+      <div class="scores">
+        <img src="art/piece.webp" alt="" width="188" height="188" fetchpriority="low">
+        <div>
+          <p>Score <strong id="score">0</strong></p>
+          <p class="meilleur"><i class="icone trophee" aria-hidden="true"></i><span data-fr="Record">Best</span> <span id="record">0</span></p>
+        </div>
+        <button id="langue" class="commande" type="button" lang="fr" aria-label="FR : jouer en français" title="Français">FR</button>
+      </div>
+      <div class="outils">
+        <button id="son" class="commande" type="button" aria-pressed="false" aria-keyshortcuts="M" title="Enable sound (M)">
+          <i class="icone volume" aria-hidden="true"></i>
+          <span id="etat-son">Enable sound</span>
+        </button>
+        <button id="aide" class="commande" type="button" aria-label="Rules and sound settings" data-label-fr="Règles et réglages audio" aria-haspopup="dialog">
+          <i class="icone livre" aria-hidden="true"></i>
+        </button>
+        <button id="ouvrir-cinema" class="commande" type="button" aria-haspopup="dialog" title="View the landscapes (V)" data-title-fr="Voir les paysages en grand (V)" aria-keyshortcuts="V">
+          <i class="icone agrandir" aria-hidden="true"></i>
+          <span id="etiquette-cinema" data-fr="Paysages">Scenery</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="plateau">
+      <article class="courrier" aria-labelledby="numero">
+        <div class="papier" id="papier">
+          <h2 id="numero" class="ruban">Letter 1 / 16</h2>
+          <div class="contenu" id="contenu">
+            <div class="lettre" id="lettre" tabindex="-1">
+              <p id="salutation" class="salutation"></p>
+              <p id="message"></p>
+              <p id="signature" class="signature"></p>
+            </div>
+            <div class="reponse" id="reponse" hidden>
+              <h3 id="verdict"></h3>
+              <p id="anecdote"></p>
+              <button type="button" id="suite" class="action"><span id="etape">Next letter</span><i aria-hidden="true" class="icone fleche"></i></button>
+            </div>
+            <div id="bilan" class="reponse" hidden>
+              <h3 id="grade"></h3>
+              <p id="total"></p>
+              <button id="rejouer" class="action" type="button"><i aria-hidden="true" class="icone rejouer"></i><span data-fr="Nouvelle tournée">Play again</span></button>
+            </div>
+          </div>
+          <button type="button" id="ouvrir-vol" aria-haspopup="dialog" aria-keyshortcuts="F">
+            <span id="invite-vol">Fly for a hint</span><span id="billets">3/3</span><kbd>F</kbd>
+          </button>
+          <button type="button" class="sceau" aria-label="Drag the seal onto a city or tap to focus the choices" data-label-fr="Glisse le sceau sur une ville ou touche-le pour sélectionner les choix">
+            <picture>
+              <source media="(max-width: 767px)" srcset="art/mobile/sceau.webp">
+              <img src="art/sceau.webp" width="436" height="458" alt="">
+            </picture>
+          </button>
+        </div>
+      </article>
+
+      <section class="tri" aria-labelledby="question">
+        <h2 id="question" class="question">Where should this letter go?</h2>
+        <div id="choix" class="choix"></div>
+        <ol id="suivi" aria-label="Delivery progress" data-label-fr="Progression de la tournée"></ol>
+        <div id="archives" class="archives" hidden></div>
+      </section>
+    </div>
+    <p class="lecteur" id="annonce" role="status" aria-atomic="true"></p>
+    <p id="alerte" role="alert" hidden></p>
+    <noscript>Enable JavaScript to open your mail. Active JavaScript pour ouvrir le courrier.</noscript>
+  </main>
+
+  <template id="carte">
+    <button type="button" class="destination">
+      <img class="vue" alt="" width="480" height="210">
+      <span class="monture" aria-hidden="true"></span>
+      <span class="repere" aria-hidden="true"></span>
+      <span class="ville"></span>
+    </button>
+  </template>
+
+  <dialog id="guide" aria-labelledby="titre-guide">
+    <form method="dialog"><button class="commande fermer" aria-label="Close guide" data-label-fr="Fermer le guide" autofocus><i class="icone croix" aria-hidden="true"></i></button></form>
+    <h2 id="titre-guide" data-fr="La poste de Dalaran">Dalaran Post Office</h2>
+    <p data-fr="Un gobelin a effacé les adresses de 16 lettres ! Glisse le sceau sur la bonne ville ou touche sa carte. Chaque livraison réussie vaut un point.">A goblin smudged the addresses on 16 letters! Drag the seal onto a city or tap its card. Each correct delivery earns a point.</p>
+    <p data-fr="Tu as trois vols pour toute la tournée. Chaque décollage coûte un vol, même si tu abandonnes. Traverse 7 anneaux sur 10 pour éliminer une mauvaise ville. Maintiens pour monter, relâche pour descendre.">You get three flights per route. Each takeoff costs a flight, even if you quit. Fly through 7 of 10 rings to rule out a city. Hold to climb, release to dive.</p>
+    <p class="raccourcis"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <span data-fr="Choisir une ville">Pick a city</span><br>
+      <kbd data-fr="Entrée">Enter</kbd> <span data-fr="Continuer après la réponse">Continue after answering</span><br>
+      <kbd>F</kbd> <span data-fr="Vol bonus pour un indice">Fly for a hint</span><br>
+      <kbd>M</kbd> <span data-fr="Activer ou couper le son">Toggle sound</span><br>
+      <kbd>V</kbd> <span data-fr="Voir les paysages ou revenir au jeu">View scenery or return to the game</span><br>
+      <kbd>P</kbd> <span data-fr="Pause ou reprise des films ou du vol">Pause or resume the films or flight</span></p>
+    <fieldset>
+      <legend data-fr="Ambiance sonore">Sound settings</legend>
+      <p id="format-son"></p>
+      <label for="musique"><span data-fr="Musique">Music</span><input type="range" id="musique" min="0" max="100" value="48"></label>
+      <label for="effets"><span data-fr="Bruitages">Sound effects</span><input type="range" id="effets" min="0" max="100" value="65"></label>
+      <button type="button" id="ecoute" class="action">Enable sound</button>
+    </fieldset>
+    <p class="credits"><span data-fr="Jeu de fans non officiel. Musique originale :">Unofficial fan game. Original score:</span> <cite lang="fr">La Veille des coursiers</cite>. <a href="credits.txt" target="_blank" rel="noopener" data-fr="Crédits">Credits</a></p>
+  </dialog>
+
+  <dialog id="souvenir" aria-labelledby="adresse">
+    <form method="dialog"><button class="commande fermer" aria-label="Close letter" data-label-fr="Fermer la lettre" autofocus><i class="icone croix" aria-hidden="true"></i></button></form>
+    <img id="paysage" alt="" width="880" height="384">
+    <h2 id="adresse"></h2>
+    <p id="resultat"></p>
+    <blockquote id="extrait"></blockquote>
+    <p id="histoire"></p>
+  </dialog>
+
+  <dialog id="cinema" aria-labelledby="lieu">
+    <div id="ecran" aria-hidden="true"></div>
+    <div class="projection">
+      <h2 id="lieu" aria-live="polite"></h2>
+      <button id="lecture-film" class="commande" type="button" aria-label="Pause films" aria-keyshortcuts="P">
+        <i class="icone pause" aria-hidden="true"></i>
+      </button>
+      <form method="dialog">
+        <button class="commande" aria-label="Back to the mail (Esc)" data-label-fr="Retour au courrier (Échap)" autofocus><i class="icone croix" aria-hidden="true"></i></button>
+      </form>
+    </div>
+    <div id="pellicule" role="group" aria-label="Choose a landscape" data-label-fr="Choisir un paysage"></div>
+  </dialog>
+
+  <dialog id="vol" aria-labelledby="nom-vol">
+    <div id="horizon-vol" aria-hidden="true"></div>
+    <header class="projection">
+      <h2 id="nom-vol" data-fr="Slalom céleste">Sky Slalom</h2>
+      <div class="butin"><img src="art/piece.webp" width="188" height="188" alt=""><span id="compteur-vol">0 / 10</span></div>
+      <button class="commande" type="button" id="pause-vol" aria-label="Pause flight" data-label-fr="Suspendre le vol" aria-keyshortcuts="P" hidden><i class="icone pause" aria-hidden="true"></i></button>
+      <form method="dialog"><button class="commande" aria-label="Back to the letter" data-label-fr="Revenir à la lettre"><i class="icone croix" aria-hidden="true"></i></button></form>
+    </header>
+    <div id="piste" role="group" aria-label="Flight controls" data-label-fr="Commandes de vol" inert>
+      <button id="monter" type="button" aria-label="Hold to climb" data-label-fr="Maintiens pour monter" aria-keyshortcuts="Space ArrowUp"><span>↑</span></button>
+      <button id="descendre" type="button" aria-label="Hold to dive" data-label-fr="Maintiens pour descendre" aria-keyshortcuts="ArrowDown"><span>↓</span></button>
+      <div id="courrier-volant" aria-hidden="true">
+        <div class="messager"><img class="aile" src="art/aile.webp" alt=""><img class="aile" src="art/aile.webp" alt=""><img class="pli" src="art/pli.webp" alt=""></div>
+      </div>
+      <div id="pieces" aria-hidden="true"></div>
+      <div id="retour-vol" aria-hidden="true"></div>
+    </div>
+    <div id="resultats-vol" aria-hidden="true"></div>
+    <p id="pilotage" role="status"></p>
+    <div id="consigne-vol">
+      <h3 id="titre-vol"></h3>
+      <p id="detail-vol"></p>
+      <p id="budget-vol"></p>
+      <label id="option-vol"><input type="checkbox" id="sans-chrono"><span data-fr="Sans chrono : relâche pour figer le vol">No timer: release to freeze flight</span></label>
+      <button id="decoller" type="button" class="action" autofocus>Take off</button>
+    </div>
+  </dialog>
+</body>
+</html>
