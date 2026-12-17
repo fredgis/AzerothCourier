@@ -6,6 +6,7 @@
   const pages = tutoriel.querySelectorAll('section');
   const villes = $('postes-essai').children;
   const conseil = $('conseil-essai');
+  const erreur = $('erreur-essai');
   const bougie = $('bougie-essai');
   const encre = $('encre-essai');
   let page = 0;
@@ -17,6 +18,7 @@
     $('retour-essai').hidden = !page;
     $('page-essai').textContent = `${page + 1}/${pages.length}`;
     if (!page) {
+      erreur.hidden = true;
       conseil.textContent = tr('Drag the seal onto the right city, or tap its card.', 'Glisse le sceau sur la bonne ville ou touche sa carte.');
     }
     if (page === 1) {
@@ -46,7 +48,13 @@
   $('tuto-guide').addEventListener('click', ouvrir);
   $('retour-essai').addEventListener('click', () => afficher(page - 1));
   villes[0].addEventListener('click', () => {
-    conseil.textContent = tr('Orgrimmar has red cliffs. Look for the snowy mountain!', 'Orgrimmar a des falaises rouges. Cherche la montagne enneigée !');
+    erreur.hidden = false;
+    conseil.textContent = tr('Not Orgrimmar! Try Ironforge in the snowy mountains.', 'Pas Orgrimmar ! Choisis Forgefer, dans la montagne enneigée.');
+    sonorisation.lecture('retour');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      erreur.animate([{ transform: 'scale(.78)', opacity: .5 }, { transform: 'none', opacity: 1 }],
+        { duration: 245, easing: 'ease-out' });
+    }
   });
   villes[1].addEventListener('click', () => {
     sonorisation.lecture('livree');

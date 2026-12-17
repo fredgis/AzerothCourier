@@ -187,9 +187,12 @@
         <button type="button" id="sceau-essai" aria-label="Drag the practice seal or tap to focus the cities" data-label-fr="Glisse le sceau d’essai ou touche-le pour sélectionner les villes"><img src="art/mobile/sceau.webp" alt=""></button>
         <p id="pli-essai" data-fr="« À peine sorti de la Grande Forge, j’ai déjà de la neige plein la barbe ! »">“I’ve barely left the Great Forge and my beard’s full of snow already!”</p>
       </div>
-      <p role="status" id="conseil-essai"></p>
+      <p role="status" aria-atomic="true" id="conseil-essai"></p>
       <div id="postes-essai">
-        <button type="button" aria-keyshortcuts="1"><img loading="lazy" src="video/mini/orgrimmar.webp" alt=""><kbd>1</kbd> Orgrimmar</button>
+        <button type="button" aria-keyshortcuts="1">
+          <img loading="lazy" src="video/mini/orgrimmar.webp" alt=""><kbd>1</kbd> Orgrimmar
+          <span id="erreur-essai" hidden><i class="icone croix" aria-hidden="true"></i><span data-fr="Mauvaise ville">Wrong city</span></span>
+        </button>
         <button type="button" aria-keyshortcuts="2"><img loading="lazy" src="video/mini/dun-morogh.webp" alt=""><kbd>2</kbd> <span data-fr="Forgefer">Ironforge</span></button>
       </div>
       <p class="note-essai" data-fr="Pour de faux : ton score et tes vols ne changent pas.">Practice only. Your score and flights stay the same.</p>

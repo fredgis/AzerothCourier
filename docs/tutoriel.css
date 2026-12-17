@@ -36,6 +36,7 @@
 #sceau-essai.en-main { cursor: grabbing; rotate: 0deg; }
 #postes-essai { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 #postes-essai button {
+  position: relative;
   background: var(--froid);
   color: var(--lumiere);
   border: 3px ridge #d69741;
@@ -47,6 +48,32 @@
 #postes-essai button:is(:hover, .cible) { border-color: #ffeb8c; background: #24476a; }
 #postes-essai img { width: 100%; aspect-ratio: 16 / 7; margin-bottom: 10px; }
 #postes-essai kbd { border-color: var(--or); }
+#erreur-essai {
+  position: absolute;
+  top: 33%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -6deg;
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  width: max-content;
+  max-width: 94%;
+  padding: .32em .5em;
+  color: var(--lumiere);
+  background: var(--rouge);
+  border: 3px double var(--or);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #180502bc;
+  font-size: clamp(11px, 2.6vw, 15px);
+  pointer-events: none;
+}
+#postes-essai:has(#erreur-essai:not([hidden])) button:first-child { background: #521517; }
+#postes-essai:has(#erreur-essai:not([hidden])) button:last-child {
+  background: #16464b;
+  border-color: #ffea97;
+  box-shadow: 0 0 0 2px #754816, 0 0 12px 2px #ffcb41;
+}
 .note-essai { font-size: .86em; }
 #bougie-essai { position: relative; width: 156px; font: 800 14px var(--gravure); color: var(--rouge); }
 #bougie-essai img { width: 108px; aspect-ratio: 432 / 578; margin: 0 auto 6px; }

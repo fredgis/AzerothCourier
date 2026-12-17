@@ -73,6 +73,22 @@ class RepriseTournee(unittest.TestCase):
         expect(p.locator('#numero')).to_have_text('Lettre 2 / 16')
         expect(p.locator('#billets')).to_have_text('3/3')
 
+    def test_orgrimmar_signale_le_mauvais_choix_et_permet_de_reessayer(self):
+        p = self.page
+        p.click('#initiation')
+        villes = p.locator('#postes-essai')
+        orgrimmar = villes.get_by_role('button', name='Orgrimmar')
+        orgrimmar.click()
+        p.mouse.move(0, 0)
+        expect(orgrimmar.get_by_text('Wrong city')).to_be_visible()
+        expect(p.locator('#conseil-essai')).to_contain_text('Ironforge')
+        expect(p.locator('#page-essai')).to_have_text('1/3')
+        villes.get_by_role('button', name='Ironforge').click()
+        expect(p.locator('#bougie-essai')).to_be_visible()
+        p.click('#retour-essai')
+        expect(orgrimmar.get_by_text('Wrong city')).not_to_be_visible()
+        expect(p.locator('#conseil-essai')).not_to_contain_text('Ironforge')
+
     def test_fondu_interrompu_par_un_autre_ecran(self):
         p = self.page
         p.set_default_timeout(10000)
