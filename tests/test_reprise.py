@@ -45,3 +45,58 @@ class RepriseTournee(unittest.TestCase):
         page.keyboard.press('Enter')
         expect(page.locator('#numero')).to_have_text('Letter 2 / 16')
         expect(page.locator('dialog[open]')).to_have_count(0)
+
+    def test_tutoriel_sans_effet_sur_la_tournee(self):
+        p = self.page
+        p.click('#langue')
+        sauvegarde = "localStorage.getItem('courrier-azeroth.route.v2')"
+        avant = p.evaluate(sauvegarde)
+        p.click('#initiation')
+        p.keyboard.press('1')
+        expect(p.locator('#conseil-essai')).to_contain_text('montagne')
+        p.locator('#sceau-essai').drag_to(p.locator('#postes-essai').get_by_role('button', name='Forgefer'))
+        p.click('#bougie-essai')
+        expect(p.locator('#secret-essai')).to_contain_text('4, 8 et 12')
+        p.click('#suite-essai')
+        p.keyboard.press('f')
+        expect(p.locator('#vol')).not_to_be_visible()
+        p.click('#tutoriel section form button')
+        self.assertEqual(p.evaluate(sauvegarde), avant)
+        p.reload()
+        expect(p.locator('#initiation')).not_to_be_visible()
+        p.keyboard.press('1')
+        p.click('#aide')
+        p.click('#tuto-guide')
+        expect(p.locator('#page-essai')).to_have_text('1/3')
+        p.keyboard.press('Escape')
+        p.keyboard.press('Enter')
+        expect(p.locator('#numero')).to_have_text('Lettre 2 / 16')
+        expect(p.locator('#billets')).to_have_text('3/3')
+
+    def test_fondu_interrompu_par_un_autre_ecran(self):
+        p = self.page
+        p.set_default_timeout(10000)
+        p.evaluate('''() => {
+            const pistes = new Set();
+            const lire = HTMLAudioElement.prototype.play;
+            HTMLAudioElement.prototype.play = function () {
+              if (this.loop) pistes.add(this);
+              return lire.call(this);
+            };
+            window.mix = () => [...pistes].filter(p => !p.paused);
+        }''')
+        p.click('#son')
+        p.wait_for_function('mix()[0]?.volume === 0.48')
+        p.keyboard.press('j')
+        gains = p.wait_for_function('''() => {
+            const v = mix().map(p => p.volume);
+            return v.length === 2 && Math.min(...v) > 0.15 && v;
+        }''').json_value()
+        self.assertAlmostEqual(sum(v ** 2 for v in gains), .48 ** 2, places=5)
+        # L'événement close du journal est émis après l'ouverture du vol.
+        p.evaluate("() => { document.querySelector('#journal').close(); document.querySelector('#ouvrir-vol').click(); }")
+        p.wait_for_function("mix().length === 1 && mix()[0].src.includes('ailes-du-vent') && mix()[0].volume === 0.48")
+        p.keyboard.press('Escape')
+        p.wait_for_function('mix().length === 2')
+        p.keyboard.press('m')
+        self.assertEqual(p.evaluate('mix().length'), 0)

@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="vol.css">
   <link rel="stylesheet" href="expedition.css">
+  <link rel="stylesheet" href="tutoriel.css">
   <script defer src="lettres.js"></script>
   <script defer src="letters.js"></script>
   <script defer src="langues.js"></script>
@@ -32,6 +33,7 @@
   <script defer src="routes.js"></script>
   <script defer src="vol.js"></script>
   <script defer src="expedition.js"></script>
+  <script defer src="tutoriel.js"></script>
   <script defer src="jeu.js"></script>
 </head>
 <body>
@@ -66,7 +68,7 @@
           <i class="icone volume" aria-hidden="true"></i>
           <span id="etat-son">Enable sound</span>
         </button>
-        <button id="aide" class="commande" type="button" aria-label="Rules and sound settings" data-label-fr="Règles et réglages audio" aria-haspopup="dialog">
+        <button id="aide" class="commande" type="button" aria-label="Rules, tutorial and sound settings" data-label-fr="Règles, tutoriel et réglages audio" aria-haspopup="dialog">
           <i class="icone livre" aria-hidden="true"></i>
         </button>
         <button id="ouvrir-cinema" class="commande" type="button" aria-haspopup="dialog" title="View the landscapes (V)" data-title-fr="Voir les paysages en grand (V)" aria-keyshortcuts="V">
@@ -81,6 +83,7 @@
       <button data-page="atlas" aria-haspopup="dialog" aria-keyshortcuts="A"><img src="art/quest/atlas-icon.webp" alt=""><span data-fr="Atlas">Atlas</span></button>
       <button data-page="passport" aria-haspopup="dialog" aria-keyshortcuts="B"><img src="art/quest/passport-icon.webp" alt=""><span data-fr="Passeport">Passport</span><small id="nb-timbres"></small></button>
       <button id="niveau" data-page="modes" aria-haspopup="dialog"><img src="art/quest/star.webp" alt=""><span id="nom-niveau">Courier</span><span aria-hidden="true"> ▾</span></button>
+      <button id="initiation" type="button" aria-haspopup="dialog" aria-keyshortcuts="T" aria-controls="tutoriel"><img src="art/quest/owl.webp" alt=""><span data-fr="Tutoriel">Tutorial</span></button>
     </nav>
 
     <div class="plateau">
@@ -144,6 +147,7 @@
   <dialog id="guide" aria-labelledby="titre-guide">
     <form method="dialog"><button class="commande fermer" aria-label="Close guide" data-label-fr="Fermer le guide" autofocus><i class="icone croix" aria-hidden="true"></i></button></form>
     <h2 id="titre-guide" data-fr="La poste de Dalaran">Dalaran Post Office</h2>
+    <button id="tuto-guide" class="action" type="button" aria-controls="tutoriel" aria-haspopup="dialog" aria-keyshortcuts="T"><span data-fr="Tutoriel express">Quick tutorial</span><kbd>T</kbd></button>
     <p data-fr="Un gobelin a effacé les adresses de 16 lettres ! Glisse le sceau sur la bonne ville ou touche sa carte. Chaque livraison réussie vaut un point.">A goblin smudged the addresses on 16 letters! Drag the seal onto a city or tap its card. Each correct delivery earns a point.</p>
     <p data-fr="Trois vols par tournée. Chaque décollage coûte un vol, même si tu abandonnes. Maintiens pour monter, relâche pour descendre. Réussis le slalom pour éliminer une mauvaise ville.">You have three flights per route. Each takeoff costs one, even if you quit. Hold to climb, release to dive. Win the slalom to rule out one city.</p>
     <p data-fr="Ouvre le 17e pli. La chaleur révèle l’encre. Les livraisons apportent des fragments de carte et, aux étapes 4, 8 et 12, des messages à déchiffrer. Le coffre attend la fin de la tournée.">Open the 17th Letter. Heat reveals the ink. Deliveries bring chart pieces and, at stops 4, 8 and 12, coded messages. The vault opens after the route.</p>
@@ -169,6 +173,50 @@
       <button type="button" id="ecoute" class="action">Enable sound</button>
     </fieldset>
     <p class="credits"><span data-fr="Jeu de fans non officiel. Musique originale :">Unofficial fan game. Original score:</span> <cite lang="fr">La Veille des coursiers</cite>. <a href="credits.txt" target="_blank" rel="noopener" data-fr="Crédits">Credits</a></p>
+  </dialog>
+
+  <dialog id="tutoriel" aria-labelledby="titre-tutoriel">
+    <header>
+      <button id="retour-essai" type="button" data-fr="Retour" hidden>Back</button>
+      <span id="titre-tutoriel"><span data-fr="Tutoriel">Tutorial</span> · <span id="page-essai">1/3</span></span>
+      <form method="dialog"><button data-fr="Passer">Skip</button></form>
+    </header>
+    <section>
+      <h2 tabindex="-1" aria-describedby="pli-essai conseil-essai" data-fr="Une lettre pour s’entraîner">A practice letter</h2>
+      <div class="essai-illustre">
+        <button type="button" id="sceau-essai" aria-label="Drag the practice seal or tap to focus the cities" data-label-fr="Glisse le sceau d’essai ou touche-le pour sélectionner les villes"><img src="art/mobile/sceau.webp" alt=""></button>
+        <p id="pli-essai" data-fr="« À peine sorti de la Grande Forge, j’ai déjà de la neige plein la barbe ! »">“I’ve barely left the Great Forge and my beard’s full of snow already!”</p>
+      </div>
+      <p role="status" id="conseil-essai"></p>
+      <div id="postes-essai">
+        <button type="button" aria-keyshortcuts="1"><img loading="lazy" src="video/mini/orgrimmar.webp" alt=""><kbd>1</kbd> Orgrimmar</button>
+        <button type="button" aria-keyshortcuts="2"><img loading="lazy" src="video/mini/dun-morogh.webp" alt=""><kbd>2</kbd> <span data-fr="Forgefer">Ironforge</span></button>
+      </div>
+      <p class="note-essai" data-fr="Pour de faux : ton score et tes vols ne changent pas.">Practice only. Your score and flights stay the same.</p>
+    </section>
+    <section hidden>
+      <h2 tabindex="-1" aria-describedby="mot-essai" data-fr="Le 17e pli">The 17th Letter</h2>
+      <p id="mot-essai" data-fr="Bien livré à Forgefer ! Pip a caché un message dans le 17e pli. Touche la bougie pour révéler l’encre.">Delivered to Ironforge! Pip hid a message in the 17th Letter. Tap the candle to reveal the ink.</p>
+      <button id="bougie-essai" type="button"><img loading="lazy" src="art/quest/candle.webp" alt=""><i class="flamme grande" aria-hidden="true"></i><span data-fr="Révéler l’encre">Reveal the ink</span></button>
+      <div id="encre-essai" hidden>
+        <div class="essai-illustre">
+          <img src="art/quest/atlas-icon.webp" alt="">
+          <p id="secret-essai" data-fr="« Aux lettres 4, 8 et 12, cherche mes signes dans les films. Reconstitue la carte pour ouvrir mon coffre. » — Pip">“At letters 4, 8 and 12, find my marks in the films. Piece the chart together to open my vault.” — Pip</p>
+        </div>
+        <p id="rappel-essai" data-fr="Ouvre le 17e pli (J) pour enquêter et l’Atlas (A) pour suivre ta tournée.">Open the 17th Letter (J) to investigate and the Atlas (A) to trace your route.</p>
+        <button type="button" class="action" id="suite-essai" aria-describedby="secret-essai rappel-essai" data-fr="Suite">Next</button>
+      </div>
+    </section>
+    <section hidden>
+      <h2 tabindex="-1" aria-describedby="but-essai vols-essai" data-fr="Un vol pour un indice">Fly for a hint</h2>
+      <div class="vol-essai" aria-hidden="true">
+        <div class="messager"><img class="aile" src="art/aile.webp" alt=""><img class="aile" src="art/aile.webp" alt=""><img class="pli" src="art/pli.webp" alt=""></div>
+        <i class="anneau"></i><i class="anneau mobile"></i>
+      </div>
+      <p id="but-essai"></p>
+      <p id="vols-essai" data-fr="Trois décollages par tournée. Maintiens le doigt ou Espace pour monter. Relâche pour descendre ou, en mode Sans chrono, pour figer le vol.">You get three takeoffs per route. Hold the screen or Space to climb. Release to dive, or to freeze in No timer mode.</p>
+      <form method="dialog"><button class="action" data-fr="Retour au courrier">Back to the mail</button></form>
+    </section>
   </dialog>
 
   <dialog id="souvenir" aria-labelledby="adresse">

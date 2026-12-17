@@ -15,6 +15,7 @@
   const envol = parId('ouvrir-vol');
   const suite = parId('suite');
   const guide = parId('guide');
+  const tutoriel = parId('tutoriel');
   const souvenir = parId('souvenir');
   const cinema = parId('cinema');
   const vol = parId('vol');
@@ -167,6 +168,7 @@
     parId('reponse').hidden = etat !== 'reponse';
     parId('bilan').hidden = etat !== 'bilan';
     envol.hidden = etat !== 'lecture';
+    if (numero || etat !== 'lecture') parId('initiation').hidden = true;
     sceau.disabled = etat !== 'lecture';
     papier.classList.toggle('murloc', etat === 'lecture' && Boolean(tournee[numero].lettre[4]));
     traduireTournee();
@@ -401,43 +403,47 @@
   document.addEventListener('courrier-save', sauvegarder);
   document.addEventListener('nouvelle-route', e => nouvelleTournee(e.detail));
 
-  let prise;
-  sceau.addEventListener('pointerdown', event => {
-    if (phase !== 'lecture' || !event.isPrimary || event.button !== 0) return;
-    const cibles = Array.from(choix.querySelectorAll('button:enabled'), bouton => ({
-      bouton, cadre: bouton.getBoundingClientRect()
-    }));
-    prise = { id: event.pointerId, x: event.clientX, y: event.clientY, cibles };
-    sceau.setPointerCapture(event.pointerId);
-  });
-  function survol(event) {
-    const { clientX: x, clientY: y } = event;
-    return prise.cibles.find(({ cadre }) => x >= cadre.left && x <= cadre.right && y >= cadre.top && y <= cadre.bottom)?.bouton;
+  function lierSceau(cachet, villes) {
+    let prise;
+    cachet.addEventListener('pointerdown', event => {
+      if (cachet.disabled || !event.isPrimary || event.button !== 0) return;
+      const cibles = Array.from(villes.querySelectorAll('button:enabled'), bouton => ({
+        bouton, cadre: bouton.getBoundingClientRect()
+      }));
+      prise = { id: event.pointerId, x: event.clientX, y: event.clientY, cibles };
+      cachet.setPointerCapture(event.pointerId);
+    });
+    function survol(event) {
+      const { clientX: x, clientY: y } = event;
+      return prise.cibles.find(({ cadre }) => x >= cadre.left && x <= cadre.right && y >= cadre.top && y <= cadre.bottom)?.bouton;
+    }
+    cachet.addEventListener('pointermove', event => {
+      if (prise?.id !== event.pointerId) return;
+      const dx = event.clientX - prise.x;
+      const dy = event.clientY - prise.y;
+      if (!prise.deplace && Math.hypot(dx, dy) < 6) return;
+      prise.deplace = true;
+      cachet.classList.add('en-main');
+      cachet.style.translate = `${dx}px ${dy}px`;
+      const cible = survol(event);
+      for (const { bouton } of prise.cibles) bouton.classList.toggle('cible', bouton === cible);
+    });
+    function deposer(event) {
+      if (prise?.id !== event.pointerId) return;
+      const cible = event.type === 'pointerup' && prise.deplace ? survol(event) : null;
+      for (const { bouton } of prise.cibles) bouton.classList.remove('cible');
+      cachet.classList.remove('en-main');
+      cachet.style.removeProperty('translate');
+      prise = null;
+      cible?.click();
+    }
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) cachet.addEventListener(type, deposer);
+    cachet.addEventListener('click', () => {
+      if (!cachet.disabled) villes.querySelector('button:enabled')?.focus();
+    });
   }
-  sceau.addEventListener('pointermove', event => {
-    if (prise?.id !== event.pointerId) return;
-    const dx = event.clientX - prise.x;
-    const dy = event.clientY - prise.y;
-    if (!prise.deplace && Math.hypot(dx, dy) < 6) return;
-    prise.deplace = true;
-    sceau.classList.add('en-main');
-    sceau.style.translate = `${dx}px ${dy}px`;
-    const cible = survol(event);
-    for (const { bouton } of prise.cibles) bouton.classList.toggle('cible', bouton === cible);
-  });
-  function deposer(event) {
-    if (prise?.id !== event.pointerId) return;
-    const cible = event.type === 'pointerup' && prise.deplace ? survol(event) : null;
-    for (const { bouton } of prise.cibles) bouton.classList.remove('cible');
-    sceau.classList.remove('en-main');
-    sceau.style.removeProperty('translate');
-    prise = null;
-    cible?.click();
-  }
-  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) sceau.addEventListener(type, deposer);
-  sceau.addEventListener('click', () => {
-    if (phase === 'lecture') choix.querySelector('button:enabled')?.focus();
-  });
+  lierSceau(sceau, choix);
+  lierSceau(parId('sceau-essai'), parId('postes-essai'));
 
   suite.addEventListener('click', () => {
     if (phase !== 'reponse') return;
@@ -459,7 +465,7 @@
   function reprendreLivraison() {
     if (phase === 'reponse' && !document.querySelector('dialog[open]')) suite.focus({ preventScroll: true });
   }
-  for (const dialogue of [guide, cinema, vol, journal]) {
+  for (const dialogue of [guide, tutoriel, cinema, vol, journal]) {
     dialogue.addEventListener('close', reprendreLivraison);
     // Sur Échap, le navigateur rend le focus au déclencheur avant d'émettre close.
     dialogue.addEventListener('cancel', e => {
@@ -469,7 +475,7 @@
       reprendreLivraison();
     });
   }
-  for (const dialogue of [guide, souvenir]) {
+  for (const dialogue of [guide, tutoriel, souvenir]) {
     dialogue.addEventListener('click', event => {
       if (event.target !== dialogue) return;
       const rect = dialogue.getBoundingClientRect();
@@ -479,19 +485,22 @@
   document.addEventListener('keydown', event => {
     if (event.repeat && event.key === 'Enter') event.preventDefault();
     if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-    if (event.key.toLowerCase() === 'm') return sonorisation.basculer();
-    if (guide.open || souvenir.open || vol.open || journal.open) return;
-    if (event.key.toLowerCase() === 'v') return cinematheque.basculerSalle();
-    if (event.key.toLowerCase() === 'p') return cinematheque.basculer();
+    const raccourci = event.key.toLowerCase();
+    if (raccourci === 'm') return sonorisation.basculer();
+    if (tutoriel.open || souvenir.open || vol.open || journal.open) return;
+    if (raccourci === 't' && !cinema.open && event.target !== parId('partition')) return parId('tuto-guide').click();
+    if (guide.open) return;
+    if (raccourci === 'v') return cinematheque.basculerSalle();
+    if (raccourci === 'p') return cinematheque.basculer();
     if (cinema.open) return;
-    const page = { j:'case', a:'atlas', b:'passport' }[event.key.toLowerCase()];
+    const page = { j:'case', a:'atlas', b:'passport' }[raccourci];
     if (page) return expedition.afficher(page);
     if (phase === 'reponse' && event.key === 'Enter' && event.target === document.body) {
       event.preventDefault();
       return suite.click();
     }
     if (phase !== 'lecture') return;
-    if (event.key.toLowerCase() === 'f') return envol.click();
+    if (raccourci === 'f') return envol.click();
     // Le code physique fonctionne aussi sur la rangée & é " des claviers AZERTY.
     const touche = /^(?:Digit|Numpad)([1-4])$/.exec(event.code);
     if (touche) {

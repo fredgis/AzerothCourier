@@ -1,0 +1,79 @@
+#comptoir #initiation {
+  background: linear-gradient(#912924, #581415);
+  color: #fff0bc;
+  border-radius: 0 5px 5px 0;
+}
+#comptoir #initiation:hover { background: #80281b; }
+#tuto-guide kbd { border-color: currentColor; }
+#tutoriel {
+  padding: 0;
+  text-align: center;
+  overscroll-behavior: contain;
+}
+#tutoriel header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 4px 8px;
+  border-bottom: 3px ridge #d4a454;
+  background: linear-gradient(#203654, var(--froid));
+  color: var(--or);
+  font: 750 clamp(13px, 3.5vw, 16px)/1.2 var(--gravure);
+  font-variant-numeric: lining-nums;
+}
+#titre-tutoriel { grid-column: 2; }
+#tutoriel header button { padding-inline: 8px; min-height: 44px; color: var(--lumiere); text-decoration: underline; text-underline-offset: 4px; }
+#retour-essai { justify-self: start; }
+#tutoriel header form { justify-self: end; }
+#tutoriel section { padding: clamp(16px, 4vw, 28px); }
+#tutoriel h2 { margin: 0 0 16px; }
+#tutoriel h2:focus-visible { outline: 2px dashed var(--rouge); outline-offset: 3px; }
+#tutoriel p { text-wrap: balance; }
+.essai-illustre { display: flex; align-items: center; gap: 12px; text-align: left; color: var(--rouge); font: clamp(20px, 4.8vw, 26px)/1.16 Plume, cursive; }
+.essai-illustre p { margin: 0; }
+.essai-illustre > img, #sceau-essai { width: 19%; flex: none; }
+#sceau-essai { position: relative; z-index: 1; touch-action: none; cursor: grab; rotate: -10deg; filter: drop-shadow(0 3px 2px #5c331777); }
+#sceau-essai.en-main { cursor: grabbing; rotate: 0deg; }
+#postes-essai { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#postes-essai button {
+  background: var(--froid);
+  color: var(--lumiere);
+  border: 3px ridge #d69741;
+  border-radius: 6px;
+  padding-bottom: 10px;
+  box-shadow: 0 3px 5px #53210d80;
+  font: 750 clamp(13px, 3.7vw, 18px)/1.2 var(--gravure);
+}
+#postes-essai button:is(:hover, .cible) { border-color: #ffeb8c; background: #24476a; }
+#postes-essai img { width: 100%; aspect-ratio: 16 / 7; margin-bottom: 10px; }
+#postes-essai kbd { border-color: var(--or); }
+.note-essai { font-size: .86em; }
+#bougie-essai { position: relative; width: 156px; font: 800 14px var(--gravure); color: var(--rouge); }
+#bougie-essai img { width: 108px; aspect-ratio: 432 / 578; margin: 0 auto 6px; }
+#bougie-essai .grande { width: 17px; left: 61px; bottom: 74%; pointer-events: none; }
+#secret-essai { animation: poser .42s ease-out; }
+.vol-essai {
+  position: relative;
+  height: clamp(94px, 18svh, 154px);
+  overflow: hidden;
+  border: 3px ridge #bd822a;
+  border-radius: 6px;
+  background: var(--froid) url('video/mini/mulgore.webp') center / cover;
+}
+.vol-essai .messager { position: absolute; left: 12%; top: 44%; width: min(28%, 110px); animation: plane 2s ease-in-out alternate infinite; }
+.vol-essai .anneau { width: min(10%, 35px); left: 59%; top: 59%; }
+.vol-essai .mobile { left: 84%; top: 40%; }
+@keyframes plane { from { transform: translateY(40%); } to { transform: translateY(-40%); } }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) and (max-width: 1023px) {
+  #comptoir:has(#initiation:not([hidden])) button { flex-basis: auto; }
+}
+@media (max-width: 555px) {
+  #comptoir:has(#initiation:not([hidden])) button { padding-inline: 3px; white-space: normal; gap: 1px; }
+  #comptoir:has(#initiation:not([hidden])) img { display: none; }
+  #postes-essai kbd { display: none; }
+}
+@media (max-width: 320px) {
+  #comptoir:has(#initiation:not([hidden])) { width: 96vw; }
+  #comptoir:has(#initiation:not([hidden])) button { padding-inline: 1px; }
+  #tutoriel section { padding: 12px; }
+}

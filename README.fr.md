@@ -18,7 +18,17 @@ Un gobelin a renversé sa chope sur le courrier de Dalaran. Les adresses ont dis
 
 **Glisse le sceau de cire sur une carte animée**, ou touche la carte pour envoyer la lettre. Le paysage révèle alors la destination et le maître de poste te raconte un détail de son histoire.
 
-<a href="media/desk-fr.webp"><img src="media/desk-fr.webp" width="100%" alt="Partie en français : une lettre sur le parchemin, son sceau rouge et trois destinations animées sous la fenêtre de Dalaran."></a>
+<p align="center">
+  <a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/desk-fr.webp">
+      <img src="media/journey-fr.webp" width="100%" alt="Une livraison aux Pitons-du-Tonnerre mène à l’encre invisible de Pip, à l’atlas postal, à une carte déchirée et aux trois roues du coffre.">
+    </picture>
+  </a>
+  <br><a href="https://fredgis.github.io/AzerothCourier/trailer-fr.mp4"><b>Voir la bande-annonce avec le son</b></a> · 27 secondes · 1080p stéréo · <a href="media/desk-fr.webp">Voir le bureau</a>
+</p>
+
+**Premier jour à la poste ?** Choisis **Tutoriel** ou appuie sur <kbd>T</kbd> pour livrer une lettre d’essai et révéler un message secret. Tu peux passer le tutoriel ou le relancer depuis le grimoire. Ta tournée, ton score et tes vols restent intacts.
 
 Chaque tournée dessert **16 villes**. Une livraison réussie rapporte un point, même avec un indice. À la fin, découvre ton grade et rouvre les plis du registre pour comprendre tes erreurs. Enchaîne quatre tournées dans le même onglet pour lire les **64 lettres** sans répétition.
 
@@ -56,10 +66,7 @@ Sélectionne le niveau près du **Passeport**. Une nouvelle tournée remplace l�
 Quand tu hésites, appuie sur <kbd>F</kbd> pour lancer le **Slalom céleste**. Maintiens <kbd>Espace</kbd> ou le doigt sur l’écran pour monter, relâche pour plonger. Vise le centre des anneaux : ils rétrécissent, la vitesse augmente et les bleus se déplacent.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/flight-still-fr.webp">
-    <img src="media/flight-fr.webp" width="100%" alt="Extrait animé d’une vraie partie du Slalom céleste : la lettre ailée traverse des anneaux au-dessus des Tarides.">
-  </picture>
+  <a href="media/flight-still-fr.webp"><img src="media/flight-still-fr.webp" width="60%" alt="Une lettre ailée approche d’un anneau du Slalom céleste."></a>
 </p>
 
 Atteins l’objectif de ton niveau pour éliminer une mauvaise adresse. Tu as **3 vols** pour l’ensemble des 16 plis : chaque décollage compte, y compris un nouvel essai. Consulter les règles ou reprendre après une pause ne coûte rien. En mode *Sans chrono*, le vol se fige dès que tu relâches les commandes.
@@ -96,13 +103,14 @@ Appuie sur <kbd>V</kbd> pour explorer les **17 paysages animés**. Les trois sc�
 
 | Au comptoir | Commande |
 | :--- | :--- |
+| S’entraîner sans modifier la tournée | <kbd>T</kbd> ou **Tutoriel express** dans le grimoire. <kbd>Échap</kbd> pour quitter. |
 | Choisir une ville | <kbd>1</kbd> à <kbd>4</kbd>, clic, toucher ou glisser le sceau |
 | Ouvrir l’enquête, l’atlas ou le passeport | <kbd>J</kbd> · <kbd>A</kbd> · <kbd>B</kbd> |
 | Reconstituer la carte | Fais glisser deux pièces ou sélectionne-les. En Mythique, <kbd>R</kbd> tourne la pièce choisie. |
 | Continuer après la réponse | <kbd>Entrée</kbd> ou **Lettre suivante** |
 | Piloter | <kbd>F</kbd> pour le vol, <kbd>↑</kbd> pour monter et <kbd>↓</kbd> pour plonger |
 | Mettre en pause ou reprendre | <kbd>P</kbd> pendant le vol ou pour les films |
-| Écouter les quatre morceaux originaux | <kbd>M</kbd> pour le son. Laisse la musique suivre l’aventure ou choisis un morceau dans le grimoire. |
+| Écouter les quatre morceaux originaux | <kbd>M</kbd> pour le son. **Selon l’aventure** enchaîne les morceaux en fondu. Pour garder le même morceau, choisis-le dans le grimoire. |
 | Changer de langue | **FR** ou **EN** près du score, sans perdre ta progression |
 
 **Hors connexion :** télécharge le dépôt, extrais-le et ouvre [`docs/index.html`](docs/index.html) dans ton navigateur. Garde le dossier `docs` intact. Pas de serveur, de clé API ni d’installation. Le navigateur mémorise la tournée, l’enquête, le passeport, la langue et les records si le stockage local est autorisé. Un vol commencé reste décompté si tu quittes la partie.

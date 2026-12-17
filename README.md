@@ -18,7 +18,17 @@ A goblin spilled ale on the mail at the Dalaran Post Office. The addresses are g
 
 **Drag the wax seal onto a moving postcard**, or tap a card to send the letter. The window reveals the destination, and the postmaster shares a little of its history.
 
-<a href="media/desk-en.webp"><img src="media/desk-en.webp" width="100%" alt="The English game board: a parchment letter, its red wax seal and three animated destination cards under the window."></a>
+<p align="center">
+  <a href="https://fredgis.github.io/AzerothCourier/trailer.mp4">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/desk-en.webp">
+      <img src="media/journey-en.webp" width="100%" alt="Watch a delivery to Thunder Bluff lead to Pip’s invisible ink, the postal atlas, a torn chart and a vault with three turning wheels.">
+    </picture>
+  </a>
+  <br><a href="https://fredgis.github.io/AzerothCourier/trailer.mp4"><b>Watch the trailer with sound</b></a> · 27 seconds · 1080p stereo · <a href="media/desk-en.webp">View the desk</a>
+</p>
+
+**First day at the post office?** Choose **Tutorial** or press <kbd>T</kbd> to deliver a practice letter and reveal a secret message. Skip it or replay it from the guide at any time. It costs no flights and leaves your route and score untouched.
 
 Each route takes you to **16 cities**. Every correct delivery earns one point, even with a hint. Find out your rank at the end and reopen any letter to see what you missed. Play four routes in the same tab to read all **64 letters** without repeats.
 
@@ -56,10 +66,7 @@ Select the difficulty beside **Passport**. Starting a new route replaces your cu
 Stuck between two cities? Press <kbd>F</kbd> to try **Sky Slalom**. Hold <kbd>Space</kbd> or press the screen to climb. Release to dive. Aim for the middle: the rings shrink as you pick up speed, and the blue ones move.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/flight-still-en.webp">
-    <img src="media/flight-en.webp" width="100%" alt="A gameplay clip from Sky Slalom: a winged letter flies through rings above the Barrens.">
-  </picture>
+  <a href="media/flight-still-en.webp"><img src="media/flight-still-en.webp" width="60%" alt="A winged letter approaches a ring in Sky Slalom."></a>
 </p>
 
 Meet your route’s target to rule out one wrong city. You have **3 flights** for the full route. Every takeoff counts, including retries. Reading the instructions and resuming a paused flight are free. In *No timer* mode, release the controls to freeze the flight.
@@ -96,13 +103,14 @@ Press <kbd>V</kbd> to explore **17 animated landscapes**. Three clue scenes and 
 
 | At the post office | Controls |
 | :--- | :--- |
+| Practice without changing your route | <kbd>T</kbd> or **Quick tutorial** in the guide. <kbd>Esc</kbd> to leave. |
 | Choose a city | <kbd>1</kbd> to <kbd>4</kbd>, click, tap or drag the seal |
 | Open the mystery, atlas or passport | <kbd>J</kbd> · <kbd>A</kbd> · <kbd>B</kbd> |
 | Rebuild the chart | Drag or select two pieces. On Mythic, select a piece and press <kbd>R</kbd> to rotate it. |
 | Continue after answering | <kbd>Enter</kbd> or **Next letter** |
 | Fly | <kbd>F</kbd> to open the flight, <kbd>↑</kbd> to climb and <kbd>↓</kbd> to dive |
 | Pause or resume a flight or the films | <kbd>P</kbd> |
-| Listen to the four original scores | <kbd>M</kbd> for sound. Let the score follow your adventure, or choose one track in the guide. |
+| Listen to the four original scores | <kbd>M</kbd> for sound. **Follow the story** crossfades between screens. Pick a track in the guide to keep it playing instead. |
 | Switch languages | **FR** or **EN** beside the score, without losing your place |
 
 **Offline:** download the repository, unzip it and open [`docs/index.html`](docs/index.html) in your browser. Keep the `docs` folder together. No server, API key or installation needed. The route, mystery, passport, language and best scores are saved in your browser when storage is available. A flight already in progress counts as spent if you leave.

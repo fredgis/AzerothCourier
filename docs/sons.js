@@ -14,40 +14,117 @@ const sonorisation = (() => {
   const format = new Audio().canPlayType('audio/flac') ? 'flac' : 'mp3';
   const volumesNuls = () => !musique.valueAsNumber && !effets.valueAsNumber;
   let actif = false;
+  let courante = null;
+  let fondu = null;
 
   function niveau(nom) {
     return (morceaux.has(nom) ? musique : effets).valueAsNumber / 100;
   }
 
-  function lecture(nom) {
-    if (!actif || document.hidden || !niveau(nom)) return;
+  function pistePour(nom) {
     if (!pistes.has(nom)) {
       const son = new Audio(`audio/${nom}.${format}`);
       son.loop = morceaux.has(nom);
       pistes.set(nom, son);
     }
-    const piste = pistes.get(nom);
+    return pistes.get(nom);
+  }
+
+  function lecture(nom) {
+    if (!actif || document.hidden || !niveau(nom)) return;
+    const piste = pistePour(nom);
     piste.volume = niveau(nom);
-    if (!piste.loop) piste.currentTime = 0;
+    piste.currentTime = 0;
     piste.play().catch(erreur => {
       if (erreur.name === 'AbortError' || !actif || document.hidden) return;
-      regler(false);
+      alerte.hidden = false;
+    });
+  }
+
+  function mixer() {
+    const volume = niveau(air);
+    if (!fondu) {
+      if (courante) courante.volume = volume;
+      return;
+    }
+    // Courbe à puissance constante, aussi en lecture directe depuis le disque.
+    const t = fondu.position;
+    const angle = t * t * (3 - 2 * t) * Math.PI / 2;
+    if (courante) courante.volume = volume * Math.cos(angle);
+    fondu.entrante.volume = volume * Math.sin(angle);
+  }
+
+  function avancer(instant) {
+    const cible = pistes.get(air);
+    const troisieme = cible !== courante && cible !== fondu.entrante;
+    // En cas de détour rapide, revenir vers la piste dominante avant de lancer la suivante.
+    const retour = courante && (cible === courante || (troisieme && fondu.position < .5));
+    const duree = troisieme ? 420 : courante ? 1600 : 440;
+    const pas = Math.min(80, Math.max(0, instant - fondu.dernier)) / duree;
+    fondu.dernier = instant;
+    fondu.position = Math.max(0, Math.min(1, fondu.position + (retour ? -pas : pas)));
+    mixer();
+    if (retour ? fondu.position > 0 : fondu.position < 1) {
+      fondu.image = requestAnimationFrame(avancer);
+      return;
+    }
+    if (retour) fondu.entrante.pause();
+    else {
+      courante?.pause();
+      courante = fondu.entrante;
+    }
+    fondu = null;
+    if (troisieme) jouerMusique();
+  }
+
+  function jouerMusique() {
+    if (!actif || document.hidden || !niveau(air)) {
+      if (fondu) {
+        cancelAnimationFrame(fondu.image);
+        fondu.entrante.pause();
+        fondu = null;
+      }
+      courante?.pause();
+      courante = null;
+      return;
+    }
+    const entrante = pistePour(air);
+    if (fondu) {
+      if (fondu.image !== null || fondu.entrante === entrante) return;
+      fondu.entrante.pause();
+      fondu = null;
+    }
+    if (courante === entrante) return;
+    const transition = { entrante, position: 0, image: null };
+    fondu = transition;
+    entrante.volume = 0;
+    // La piste sortante continue tant que la suivante n'a pas réellement démarré.
+    entrante.play().then(() => {
+      if (fondu !== transition) return;
+      transition.dernier = performance.now();
+      transition.image = requestAnimationFrame(avancer);
+    }).catch(erreur => {
+      if (fondu !== transition) return;
+      fondu = null;
+      if (erreur.name === 'AbortError') return;
+      if (!courante) regler(false);
       alerte.hidden = false;
     });
   }
 
   function ambiance() {
-    pistes.forEach(piste => piste.pause());
-    lecture(air);
+    if (!actif || document.hidden) pistes.forEach(piste => { if (!piste.loop) piste.pause(); });
+    jouerMusique();
   }
 
   function contexte(nom) {
+    // Le signal close d'un écran peut arriver après l'ouverture du suivant.
+    if (!nom && document.querySelector('#journal[open], #vol[open]')) return;
     chapitre = nom || accueil;
     const suivant = partition.value === 'auto' ? chapitre : partition.value;
     if (suivant === air) return;
-    pistes.get(air)?.pause();
     air = suivant;
-    lecture(air);
+    jouerMusique();
   }
 
   function etiquettes() {
@@ -82,11 +159,16 @@ const sonorisation = (() => {
     curseur.addEventListener('input', () => {
       if (!actif) return;
       if (volumesNuls()) return regler(false);
-      pistes.forEach((piste, nom) => {
-        piste.volume = niveau(nom);
-        if (!piste.volume) piste.pause();
-      });
-      if (curseur === musique && pistes.get(air)?.paused !== false) lecture(air);
+      if (curseur === musique) {
+        mixer();
+        jouerMusique();
+      } else {
+        pistes.forEach((piste, nom) => {
+          if (piste.loop) return;
+          piste.volume = niveau(nom);
+          if (!piste.volume) piste.pause();
+        });
+      }
     });
   }
   document.addEventListener('visibilitychange', ambiance);
