@@ -1,60 +1,81 @@
 <h1 align="center">
-  <a href="https://fredgis.github.io/AzerothCourier/"><img src="media/banner-fr.webp" width="100%" alt="Le Courrier d’Azeroth · La poste de Dalaran"></a>
+  <a href="https://fredgis.github.io/AzerothCourier/"><img src="media/banner-en.webp" width="100%" alt="The Azeroth Courier · Dalaran Post Office"></a>
 </h1>
 
 <p align="center">
-  <em>« Tu m’avais promis une vue imprenable sur les plaines de Mulgore.<br>Tu avais juste oublié les ponts de corde. D’ici, les kodos ont la taille de souris ! »</em>
-  <br><sub>Signé : un tauren qui a le vertige</sub>
+  <em>“You promised me a glorious view of the plains of Mulgore.<br>You left out the rope bridges. From up here, the kodos look like mice!”</em>
+  <br><sub>Signed: a tauren afraid of heights</sub>
 </p>
 
 <p align="center">
-  <a href="https://fredgis.github.io/AzerothCourier/"><img src="media/play-fr.png" width="246" alt="Jouer au Courrier d’Azeroth sur GitHub Pages"></a>
-  <br><a href="README.en.md">English edition</a> · <a href="https://fredgis.github.io/AzerothCourier/">Ouvrir le jeu</a>
+  <a href="https://fredgis.github.io/AzerothCourier/"><img src="media/play-en.png" width="246" alt="Play The Azeroth Courier on GitHub Pages"></a>
+  <br><a href="https://fredgis.github.io/AzerothCourier/">Open the game</a> · <a href="README.fr.md" lang="fr">Français</a>
 </p>
 
-## À quelle ville confier ce pli ?
+## Where should this letter go?
 
-Un gobelin a renversé sa chope sur le courrier de Dalaran. Les adresses ont disparu, mais il reste les confidences des expéditeurs. Un trajet en tram, une barbe gelée ou quelques empreintes palmées peuvent suffire à retrouver la bonne ville.
+A goblin spilled ale on the mail at the Dalaran Post Office. The addresses are gone, but the letters survived. A tram ride, a frozen beard or a few webbed footprints might be all you need to find the right city.
 
-**Glisse le sceau de cire sur l’une des trois cartes animées**, ou touche la carte pour envoyer la lettre. Le paysage révèle alors la destination et le maître de poste te raconte un détail de son histoire.
+**Drag the wax seal onto one of three moving postcards**, or tap a card to send the letter. The window reveals the destination, and the postmaster shares a little of its history.
 
-<a href="media/desk-fr.webp"><img src="media/desk-fr.webp" width="100%" alt="Partie en français : une lettre sur le parchemin, son sceau rouge et trois destinations animées sous la fenêtre de Dalaran."></a>
+<a href="media/desk-en.webp"><img src="media/desk-en.webp" width="100%" alt="The English game board: a parchment letter, its red wax seal and three animated destination cards under the window."></a>
 
-Chaque tournée dessert **16 villes**. Une livraison réussie rapporte un point, même avec un indice. À la fin, découvre ton grade et rouvre les plis du registre pour comprendre tes erreurs. Enchaîne quatre tournées dans le même onglet pour lire les **64 lettres** sans répétition.
+Each route takes you to **16 cities**. Every correct delivery earns one point, even with a hint. Find out your rank at the end and reopen any letter to see what you missed. Play four routes in the same tab to read all **64 letters** without repeats.
 
-## Trois vols pour sauver la tournée
+## Three flights to save the mail
 
-Quand tu hésites, appuie sur <kbd>F</kbd> pour lancer le **Slalom céleste**. Maintiens <kbd>Espace</kbd> ou le doigt sur l’écran pour monter, relâche pour plonger. Vise le centre des anneaux : ils rétrécissent, la vitesse augmente et les bleus se déplacent.
+Stuck between two cities? Press <kbd>F</kbd> to try **Sky Slalom**. Hold <kbd>Space</kbd> or press the screen to climb. Release to dive. Aim for the middle: the rings shrink as you pick up speed, and the blue ones move.
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="media/flight-still-fr.webp">
-    <img src="media/flight-fr.webp" width="100%" alt="Extrait animé d’une vraie partie du Slalom céleste : la lettre ailée traverse des anneaux au-dessus des Tarides.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/flight-still-en.webp">
+    <img src="media/flight-en.webp" width="100%" alt="A gameplay clip from Sky Slalom: a winged letter flies through rings above the Barrens.">
   </picture>
 </p>
 
-**7 anneaux sur 10** éliminent une mauvaise adresse. Tu as **3 vols** pour l’ensemble des 16 plis : chaque décollage compte, y compris un nouvel essai. Consulter les règles ou reprendre après une pause ne coûte rien. En mode *Sans chrono*, le vol se fige dès que tu relâches les commandes.
+Pass through **7 of 10 rings** to rule out one wrong city. You have **3 flights** for the full route. Every takeoff counts, including retries. Reading the instructions and resuming a paused flight are free. In *No timer* mode, release the controls to freeze the flight.
 
-## Une fenêtre sur Azeroth
+## A window onto Azeroth
 
-Appuie sur <kbd>V</kbd> pour laisser le courrier de côté et explorer les **17 paysages**. Passe des plaines de Mulgore aux canaux de Suramar avec les flèches ou la pellicule. <kbd>Échap</kbd> te ramène à la même lettre.
+Press <kbd>V</kbd> to put the mail aside and explore **17 animated landscapes**. Use the arrow keys or the filmstrip to travel between them. <kbd>Esc</kbd> brings you back to the same letter.
 
 <p align="center">
-  <a href="media/gallery-fr.webp"><img src="media/gallery-fr.webp" width="76%" alt="La cité flottante de Dalaran dans la galerie des paysages."></a>
-  <a href="media/phone-fr.webp"><img src="media/phone-fr.webp" width="20%" alt="La lettre du murloc sur un écran de téléphone, en français."></a>
+  <a href="media/gallery-en.webp"><img src="media/gallery-en.webp" width="76%" alt="The floating city of Dalaran in the scenery viewer."></a>
+  <a href="media/phone-en.webp"><img src="media/phone-en.webp" width="20%" alt="The murloc’s letter on a phone, in English."></a>
 </p>
 
-| Au comptoir | Commande |
-| :--- | :--- |
-| Choisir une ville | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, clic, toucher ou glisser le sceau |
-| Continuer après la réponse | <kbd>Entrée</kbd> ou **Lettre suivante** |
-| Piloter | <kbd>F</kbd> pour le vol, <kbd>↑</kbd> pour monter et <kbd>↓</kbd> pour plonger |
-| Mettre en pause ou reprendre | <kbd>P</kbd> pendant le vol ou pour les films |
-| Écouter *La Veille des coursiers* | <kbd>M</kbd> pour le son ; le grimoire sépare musique et bruitages |
-| Changer de langue | **FR** ou **EN** près du score, sans perdre ta progression |
+### Postcards from the route
 
-**Hors connexion :** télécharge le dépôt, extrais-le et ouvre [`docs/index.html`](docs/index.html) dans ton navigateur. Garde le dossier `docs` intact. Pas de serveur, de clé API ni d’installation. Le meilleur score et la langue sont mémorisés dans le navigateur.
+**Pick a postcard to play its clip.** Each still comes from a different in-game film.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="https://fredgis.github.io/AzerothCourier/video/mulgore.mp4"><img src="media/scenes/mulgore.webp" width="100%" alt="Bison crossing the green plains below the mesas of Mulgore."><br><b>Plains of Mulgore</b></a></td>
+    <td width="50%" align="center"><a href="https://fredgis.github.io/AzerothCourier/video/orgrimmar.mp4"><img src="media/scenes/orgrimmar.webp" width="100%" alt="Crimson banners over the gates of Orgrimmar in a red sandstone canyon."><br><b>Orgrimmar</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://fredgis.github.io/AzerothCourier/video/dun-morogh.mp4"><img src="media/scenes/dun-morogh.webp" width="100%" alt="A warm glow at the gates of a dwarven stronghold in the snowy pass."><br><b>Dun Morogh</b></a></td>
+    <td align="center"><a href="https://fredgis.github.io/AzerothCourier/video/darnassus.mp4"><img src="media/scenes/darnassus.webp" width="100%" alt="Moonlight on the forest pool and elven arches of Darnassus."><br><b>Darnassus</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://fredgis.github.io/AzerothCourier/video/boralus.mp4"><img src="media/scenes/boralus.webp" width="100%" alt="A tall sailing ship in the harbor of Boralus."><br><b>Boralus</b></a></td>
+    <td align="center"><a href="https://fredgis.github.io/AzerothCourier/video/suramar.mp4"><img src="media/scenes/suramar.webp" width="100%" alt="Violet spires and lanterns reflected in the canals of Suramar by night."><br><b>Suramar</b></a></td>
+  </tr>
+</table>
+
+## Quick controls
+
+| At the post office | Controls |
+| :--- | :--- |
+| Choose a city | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, click, tap or drag the seal |
+| Continue after answering | <kbd>Enter</kbd> or **Next letter** |
+| Fly | <kbd>F</kbd> to open the flight, <kbd>↑</kbd> to climb and <kbd>↓</kbd> to dive |
+| Pause or resume a flight or the films | <kbd>P</kbd> |
+| Listen to *La Veille des coursiers* | <kbd>M</kbd> for sound; adjust music and effects separately in the guide |
+| Switch languages | **FR** or **EN** beside the score, without losing your place |
+
+**Offline:** download the repository, unzip it and open [`docs/index.html`](docs/index.html) in your browser. Keep the `docs` folder together. No server, API key or installation needed. Your browser saves your best score and language preference.
 
 <p align="center"><img src="media/seal.png" width="310" alt=""></p>
 
-> <sub><b>À l’atelier</b> · Code : Astra 6.3 dans GitHub Copilot CLI · Vidéos : FAL sur Microsoft Foundry (MiniMax H3 Max et Turbo, LTX 2.5 Pro et Fast) · Boucles : FFmpeg · Mixage : FLAC stéréo 24 bits / 48 kHz. <a href="docs/credits.txt">Crédits et licences</a>. Jeu de fans non officiel, sans affiliation avec Blizzard Entertainment.</sub>
+> <sub><b>Behind the scenes</b> · Code: Astra 6.3 in GitHub Copilot CLI · Video: FAL on Microsoft Foundry (MiniMax H3 Max and Turbo, LTX 2.5 Pro and Fast) · Loops: FFmpeg · Stereo mix: 24-bit / 48 kHz FLAC. <a href="docs/credits.txt">Credits and licenses</a>. Unofficial fan game, not affiliated with Blizzard Entertainment.</sub>
