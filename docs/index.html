@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a100d">
-  <meta name="description" content="Deliver 16 mystery letters across Azeroth. Fly through magic rings to earn hints, with three flights per route.">
+  <meta name="description" content="Deliver 16 letters across Azeroth, piece together a lost map and unlock the secret of the 17th letter in the Barrens.">
   <title>The Azeroth Courier | Dalaran Post Office</title>
   <link rel="canonical" href="https://fredgis.github.io/AzerothCourier/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fredgis.github.io/AzerothCourier/">
   <meta property="og:title" content="The Azeroth Courier | Dalaran Post Office">
-  <meta property="og:description" content="Deliver 16 mystery letters across Azeroth. Fly through magic rings to earn hints, with three flights per route.">
+  <meta property="og:description" content="Deliver 16 letters across Azeroth, piece together a lost map and unlock the secret of the 17th letter in the Barrens.">
   <meta property="og:image" content="https://fredgis.github.io/AzerothCourier/art/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,12 +23,15 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="vol.css">
+  <link rel="stylesheet" href="expedition.css">
   <script defer src="lettres.js"></script>
   <script defer src="letters.js"></script>
   <script defer src="langues.js"></script>
   <script defer src="sons.js"></script>
   <script defer src="cinema.js"></script>
+  <script defer src="routes.js"></script>
   <script defer src="vol.js"></script>
+  <script defer src="expedition.js"></script>
   <script defer src="jeu.js"></script>
 </head>
 <body>
@@ -39,6 +42,7 @@
       <div class="flamme petite"></div>
     </div>
     <div class="droite"></div>
+    <div id="familier" hidden></div>
   </div>
 
   <main>
@@ -72,6 +76,13 @@
       </div>
     </header>
 
+    <nav id="comptoir" aria-label="Courier journal" data-label-fr="Carnet de route">
+      <button id="ouvrir-enquete" data-page="case" aria-haspopup="dialog" aria-keyshortcuts="J"><img src="art/pli.webp" alt=""><span data-fr="17e pli">17th Letter</span><span class="signal" aria-hidden="true"></span></button>
+      <button data-page="atlas" aria-haspopup="dialog" aria-keyshortcuts="A"><img src="art/quest/atlas-icon.webp" alt=""><span data-fr="Atlas">Atlas</span></button>
+      <button data-page="passport" aria-haspopup="dialog" aria-keyshortcuts="B"><img src="art/quest/passport-icon.webp" alt=""><span data-fr="Passeport">Passport</span><small id="nb-timbres"></small></button>
+      <button id="niveau" data-page="modes" aria-haspopup="dialog"><img src="art/quest/star.webp" alt=""><span id="nom-niveau">Courier</span><span aria-hidden="true"> ▾</span></button>
+    </nav>
+
     <div class="plateau">
       <article class="courrier" aria-labelledby="numero">
         <div class="papier" id="papier">
@@ -90,12 +101,16 @@
             <div id="bilan" class="reponse" hidden>
               <h3 id="grade"></h3>
               <p id="total"></p>
-              <button id="rejouer" class="action" type="button"><i aria-hidden="true" class="icone rejouer"></i><span data-fr="Nouvelle tournée">Play again</span></button>
+              <div class="actions-bilan">
+                <button id="fin-mystere" class="action" type="button" aria-haspopup="dialog" data-fr="Le 17e pli">The 17th Letter</button>
+                <button id="rejouer" class="action" type="button"><i aria-hidden="true" class="icone rejouer"></i><span data-fr="Nouvelle tournée">Play again</span></button>
+              </div>
             </div>
           </div>
           <button type="button" id="ouvrir-vol" aria-haspopup="dialog" aria-keyshortcuts="F">
             <span id="invite-vol">Fly for a hint</span><span id="billets">3/3</span><kbd>F</kbd>
           </button>
+          <button type="button" id="indice-postal" aria-haspopup="dialog" hidden></button>
           <button type="button" class="sceau" aria-label="Drag the seal onto a city or tap to focus the choices" data-label-fr="Glisse le sceau sur une ville ou touche-le pour sélectionner les choix">
             <picture>
               <source media="(max-width: 767px)" srcset="art/mobile/sceau.webp">
@@ -130,8 +145,10 @@
     <form method="dialog"><button class="commande fermer" aria-label="Close guide" data-label-fr="Fermer le guide" autofocus><i class="icone croix" aria-hidden="true"></i></button></form>
     <h2 id="titre-guide" data-fr="La poste de Dalaran">Dalaran Post Office</h2>
     <p data-fr="Un gobelin a effacé les adresses de 16 lettres ! Glisse le sceau sur la bonne ville ou touche sa carte. Chaque livraison réussie vaut un point.">A goblin smudged the addresses on 16 letters! Drag the seal onto a city or tap its card. Each correct delivery earns a point.</p>
-    <p data-fr="Tu as trois vols pour toute la tournée. Chaque décollage coûte un vol, même si tu abandonnes. Traverse 7 anneaux sur 10 pour éliminer une mauvaise ville. Maintiens pour monter, relâche pour descendre.">You get three flights per route. Each takeoff costs a flight, even if you quit. Fly through 7 of 10 rings to rule out a city. Hold to climb, release to dive.</p>
-    <p class="raccourcis"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <span data-fr="Choisir une ville">Pick a city</span><br>
+    <p data-fr="Trois vols par tournée. Chaque décollage coûte un vol, même si tu abandonnes. Maintiens pour monter, relâche pour descendre. Réussis le slalom pour éliminer une mauvaise ville.">You have three flights per route. Each takeoff costs one, even if you quit. Hold to climb, release to dive. Win the slalom to rule out one city.</p>
+    <p data-fr="Ouvre le 17e pli. La chaleur révèle l’encre. Les livraisons apportent des fragments de carte et, aux étapes 4, 8 et 12, des messages à déchiffrer. Le coffre attend la fin de la tournée.">Open the 17th Letter. Heat reveals the ink. Deliveries bring chart pieces and, at stops 4, 8 and 12, coded messages. The vault opens after the route.</p>
+    <p class="raccourcis"><kbd>1</kbd> <span data-fr="à">to</span> <kbd>4</kbd> <span data-fr="Choisir une ville">Pick a city</span><br>
+      <kbd>J</kbd> <span data-fr="Enquête">Mystery</span> · <kbd>A</kbd> <span data-fr="Atlas">Atlas</span> · <kbd>B</kbd> <span data-fr="Passeport">Passport</span><br>
       <kbd data-fr="Entrée">Enter</kbd> <span data-fr="Continuer après la réponse">Continue after answering</span><br>
       <kbd>F</kbd> <span data-fr="Vol bonus pour un indice">Fly for a hint</span><br>
       <kbd>M</kbd> <span data-fr="Activer ou couper le son">Toggle sound</span><br>
@@ -140,6 +157,13 @@
     <fieldset>
       <legend data-fr="Ambiance sonore">Sound settings</legend>
       <p id="format-son"></p>
+      <label for="partition"><span data-fr="Partition">Score</span><select id="partition">
+        <option value="auto" data-fr="Selon l’aventure">Follow the story</option>
+        <option value="la-veille-des-coursiers" data-fr="La Veille des coursiers">The Courier’s Vigil</option>
+        <option value="encre-de-lune" data-fr="Encre de lune">Moonlit Ink</option>
+        <option value="ailes-du-vent" data-fr="Les Ailes du vent">Wings of the Wind</option>
+        <option value="retour-au-port" data-fr="Retour au port">Homeward Tide</option>
+      </select></label>
       <label for="musique"><span data-fr="Musique">Music</span><input type="range" id="musique" min="0" max="100" value="48"></label>
       <label for="effets"><span data-fr="Bruitages">Sound effects</span><input type="range" id="effets" min="0" max="100" value="65"></label>
       <button type="button" id="ecoute" class="action">Enable sound</button>
@@ -196,6 +220,20 @@
       <label id="option-vol"><input type="checkbox" id="sans-chrono"><span data-fr="Sans chrono : relâche pour figer le vol">No timer: release to freeze flight</span></label>
       <button id="decoller" type="button" class="action" autofocus>Take off</button>
     </div>
+  </dialog>
+  <dialog id="journal" aria-labelledby="chapitre">
+    <div class="couverture">
+      <h2 id="chapitre" tabindex="-1"></h2>
+      <nav aria-label="Journal sections" data-label-fr="Sections du carnet">
+        <button data-page="case" data-fr="Enquête">Mystery</button>
+        <button data-page="atlas" data-fr="Atlas">Atlas</button>
+        <button data-page="passport" data-fr="Passeport">Passport</button>
+        <button data-page="modes" data-fr="Niveau">Difficulty</button>
+      </nav>
+      <form method="dialog"><button class="commande" aria-label="Back to the route" data-label-fr="Retour à la tournée"><i class="icone croix" aria-hidden="true"></i></button></form>
+    </div>
+    <div id="feuillet"></div>
+    <p id="message-journal" class="lecteur" role="status" aria-atomic="true"></p>
   </dialog>
 </body>
 </html>

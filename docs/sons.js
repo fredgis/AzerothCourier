@@ -6,20 +6,24 @@ const sonorisation = (() => {
   const effets = document.getElementById('effets');
   const alerte = document.getElementById('alerte');
   const pistes = new Map();
-  const air = 'la-veille-des-coursiers';
+  const partition = document.getElementById('partition');
+  const accueil = 'la-veille-des-coursiers';
+  const morceaux = new Set(Array.from(partition.options).slice(1).map(option => option.value));
+  let air = accueil;
+  let chapitre = accueil;
   const format = new Audio().canPlayType('audio/flac') ? 'flac' : 'mp3';
   const volumesNuls = () => !musique.valueAsNumber && !effets.valueAsNumber;
   let actif = false;
 
   function niveau(nom) {
-    return (nom === air ? musique : effets).valueAsNumber / 100;
+    return (morceaux.has(nom) ? musique : effets).valueAsNumber / 100;
   }
 
   function lecture(nom) {
     if (!actif || document.hidden || !niveau(nom)) return;
     if (!pistes.has(nom)) {
       const son = new Audio(`audio/${nom}.${format}`);
-      son.loop = nom === air;
+      son.loop = morceaux.has(nom);
       pistes.set(nom, son);
     }
     const piste = pistes.get(nom);
@@ -34,6 +38,15 @@ const sonorisation = (() => {
 
   function ambiance() {
     pistes.forEach(piste => piste.pause());
+    lecture(air);
+  }
+
+  function contexte(nom) {
+    chapitre = nom || accueil;
+    const suivant = partition.value === 'auto' ? chapitre : partition.value;
+    if (suivant === air) return;
+    pistes.get(air)?.pause();
+    air = suivant;
     lecture(air);
   }
 
@@ -64,6 +77,7 @@ const sonorisation = (() => {
 
   bouton.addEventListener('click', basculer);
   ecoute.addEventListener('click', basculer);
+  partition.addEventListener('change', () => contexte(chapitre));
   for (const curseur of [musique, effets]) {
     curseur.addEventListener('input', () => {
       if (!actif) return;
@@ -78,5 +92,5 @@ const sonorisation = (() => {
   document.addEventListener('visibilitychange', ambiance);
   document.addEventListener('languechange', etiquettes);
   etiquettes();
-  return { lecture, basculer };
+  return { lecture, basculer, contexte };
 })();

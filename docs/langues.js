@@ -22,7 +22,7 @@ const tr = (en, fr) => document.documentElement.lang === 'fr' ? fr : en;
     for (const [el, en] of titres) el.title = tr(en, el.dataset.titleFr);
     const titre = tr('The Azeroth Courier', 'Le Courrier d’Azeroth');
     document.title = `${titre} | ${tr('Dalaran Post Office', 'Poste de Dalaran')}`;
-    description.content = tr(descriptionEN, 'Livre 16 lettres à travers Azeroth et pilote un pli ailé dans un slalom magique. Trois vols par tournée pour gagner des indices.');
+    description.content = tr(descriptionEN, 'Livre 16 lettres en Azeroth, reconstitue la carte perdue et découvre le secret du 17e pli dans les Tarides.');
     const logo = tr('enseigne-en.webp', 'enseigne.webp');
     document.querySelector('h1 source').srcset = `art/mobile/${logo}`;
     const image = document.querySelector('h1 img');

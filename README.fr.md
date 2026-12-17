@@ -16,11 +16,40 @@
 
 Un gobelin a renversé sa chope sur le courrier de Dalaran. Les adresses ont disparu, mais il reste les confidences des expéditeurs. Un trajet en tram, une barbe gelée ou quelques empreintes palmées peuvent suffire à retrouver la bonne ville.
 
-**Glisse le sceau de cire sur l’une des trois cartes animées**, ou touche la carte pour envoyer la lettre. Le paysage révèle alors la destination et le maître de poste te raconte un détail de son histoire.
+**Glisse le sceau de cire sur une carte animée**, ou touche la carte pour envoyer la lettre. Le paysage révèle alors la destination et le maître de poste te raconte un détail de son histoire.
 
 <a href="media/desk-fr.webp"><img src="media/desk-fr.webp" width="100%" alt="Partie en français : une lettre sur le parchemin, son sceau rouge et trois destinations animées sous la fenêtre de Dalaran."></a>
 
 Chaque tournée dessert **16 villes**. Une livraison réussie rapporte un point, même avec un indice. À la fin, découvre ton grade et rouvre les plis du registre pour comprendre tes erreurs. Enchaîne quatre tournées dans le même onglet pour lire les **64 lettres** sans répétition.
+
+## Le 17e pli
+
+*« Si tu lis ceci, j’ai raté le dernier dirigeable. »* Pip Copperwing a disparu. Il ne reste qu’une enveloppe déchirée et quelques lignes à l’encre invisible.
+
+Appuie sur <kbd>J</kbd> et approche le fragment de la bougie. Aux étapes **4, 8 et 12**, un expéditeur te donne rendez-vous dans un film des Tarides. Repère le signe qui répond à son énigme. Tu peux mettre la scène en pause ou y revenir plus tard. Même un pli mal adressé fait avancer l’enquête.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="media/quest/ink-fr.webp"><img src="media/quest/ink-fr.webp" alt="L’enveloppe de Pip près de la bougie."></a><br><b>Révèle l’encre</b></td>
+    <td width="50%" align="center"><a href="media/quest/atlas-fr.webp"><img src="media/quest/atlas-fr.webp" alt="L’atlas illustré et le tracé de la tournée."></a><br><b>Suis ton itinéraire</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="media/quest/chart-fr.webp"><img src="media/quest/chart-fr.webp" alt="Les neuf fragments de la carte des Tarides."></a><br><b>Reconstitue la carte</b></td>
+    <td align="center"><a href="media/quest/vault-fr.webp"><img src="media/quest/vault-fr.webp" alt="Le coffre et ses trois roues de laiton gravées de symboles."></a><br><b>Déchiffre le coffre</b></td>
+  </tr>
+</table>
+
+L’**atlas postal** retrace ton voyage. Une seconde carte, à reconstituer, indique comment lire les signes. Termine la tournée et ouvre le coffre pour choisir **une des trois fins**. Chacune débloque un film et une récompense. Le passeport conserve tes timbres, distinctions secrètes et objets, dont deux familiers animés.
+
+### Choisis ta difficulté
+
+Sélectionne le niveau près du **Passeport**. Une nouvelle tournée remplace l’enquête en cours, mais conserve tes collections.
+
+| Niveau | Villes proposées | Slalom | Carte et coffre |
+| :--- | :---: | :---: | :--- |
+| **Apprenti** | 2 | 5/10 | Signes nommés, quatre fragments, roues indépendantes |
+| **Messager** | 3 | 7/10 | Énigmes, six fragments, deux roues liées |
+| **Mythique** | 4 | 8/10 | Cinq signes par scène, neuf fragments pivotants, alphabet décalé et trois roues couplées |
 
 ## Trois vols pour sauver la tournée
 
@@ -33,11 +62,11 @@ Quand tu hésites, appuie sur <kbd>F</kbd> pour lancer le **Slalom céleste**. M
   </picture>
 </p>
 
-**7 anneaux sur 10** éliminent une mauvaise adresse. Tu as **3 vols** pour l’ensemble des 16 plis : chaque décollage compte, y compris un nouvel essai. Consulter les règles ou reprendre après une pause ne coûte rien. En mode *Sans chrono*, le vol se fige dès que tu relâches les commandes.
+Atteins l’objectif de ton niveau pour éliminer une mauvaise adresse. Tu as **3 vols** pour l’ensemble des 16 plis : chaque décollage compte, y compris un nouvel essai. Consulter les règles ou reprendre après une pause ne coûte rien. En mode *Sans chrono*, le vol se fige dès que tu relâches les commandes.
 
 ## Une fenêtre sur Azeroth
 
-Appuie sur <kbd>V</kbd> pour laisser le courrier de côté et explorer les **17 paysages animés**. Utilise les flèches ou la pellicule pour voyager de l’un à l’autre. <kbd>Échap</kbd> te ramène à la même lettre.
+Appuie sur <kbd>V</kbd> pour explorer les **17 paysages animés**. Les trois scènes de l’enquête et les trois fins portent la collection à **23 films**. Utilise les flèches ou la pellicule pour voyager de l’un à l’autre. <kbd>Échap</kbd> te ramène à la même lettre.
 
 <p align="center">
   <a href="media/gallery-fr.webp"><img src="media/gallery-fr.webp" width="76%" alt="La cité flottante de Dalaran dans la galerie des paysages."></a>
@@ -67,14 +96,16 @@ Appuie sur <kbd>V</kbd> pour laisser le courrier de côté et explorer les **17 
 
 | Au comptoir | Commande |
 | :--- | :--- |
-| Choisir une ville | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, clic, toucher ou glisser le sceau |
+| Choisir une ville | <kbd>1</kbd> à <kbd>4</kbd>, clic, toucher ou glisser le sceau |
+| Ouvrir l’enquête, l’atlas ou le passeport | <kbd>J</kbd> · <kbd>A</kbd> · <kbd>B</kbd> |
+| Reconstituer la carte | Fais glisser deux pièces ou sélectionne-les. En Mythique, <kbd>R</kbd> tourne la pièce choisie. |
 | Continuer après la réponse | <kbd>Entrée</kbd> ou **Lettre suivante** |
 | Piloter | <kbd>F</kbd> pour le vol, <kbd>↑</kbd> pour monter et <kbd>↓</kbd> pour plonger |
 | Mettre en pause ou reprendre | <kbd>P</kbd> pendant le vol ou pour les films |
-| Écouter *La Veille des coursiers* | <kbd>M</kbd> pour le son ; le grimoire sépare musique et bruitages |
+| Écouter les quatre morceaux originaux | <kbd>M</kbd> pour le son. Laisse la musique suivre l’aventure ou choisis un morceau dans le grimoire. |
 | Changer de langue | **FR** ou **EN** près du score, sans perdre ta progression |
 
-**Hors connexion :** télécharge le dépôt, extrais-le et ouvre [`docs/index.html`](docs/index.html) dans ton navigateur. Garde le dossier `docs` intact. Pas de serveur, de clé API ni d’installation. Le meilleur score et la langue sont mémorisés dans le navigateur.
+**Hors connexion :** télécharge le dépôt, extrais-le et ouvre [`docs/index.html`](docs/index.html) dans ton navigateur. Garde le dossier `docs` intact. Pas de serveur, de clé API ni d’installation. Le navigateur mémorise la tournée, l’enquête, le passeport, la langue et les records si le stockage local est autorisé. Un vol commencé reste décompté si tu quittes la partie.
 
 <p align="center"><img src="media/seal.png" width="310" alt=""></p>
 

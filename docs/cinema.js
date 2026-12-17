@@ -3,6 +3,7 @@ const cinematheque = (() => {
   const ecran = document.getElementById('ecran');
   const vol = document.getElementById('vol');
   const horizon = document.getElementById('horizon-vol');
+  const journal = document.getElementById('journal');
   const pellicule = document.getElementById('pellicule');
   const bouton = document.getElementById('lecture-film');
   const fenetre = document.getElementById('fenetre');
@@ -13,12 +14,14 @@ const cinematheque = (() => {
     if (id === 'tarides') return tr('The Barrens', 'Les Tarides');
     if (id === 'pitons') return tr('Plains of Mulgore', 'Les plaines de Mulgore');
     if (id === 'forgefer') return 'Dun Morogh';
-    return destinations[id].nom;
+    const extra = [...routes.haltes, ...routes.fins].find(scene => scene.id === id);
+    return extra ? tr(...extra.nom) : destinations[id].nom;
   }
   const fichier = id => ({ pitons: 'mulgore', forgefer: 'dun-morogh' })[id] ?? id;
   const source = (id, petit) => `video/${petit ? 'mini/' : ''}${fichier(id)}`;
   const affiche = (id, petit = false) => `${source(id, petit)}.webp`;
   let pause = reduction.matches;
+  let pauseIndice = null;
   let selection = 0;
 
   function creer(id, miniature = false) {
@@ -64,6 +67,8 @@ const cinematheque = (() => {
 
   function actualiser() {
     const jeuVisible = !document.hidden && !document.querySelector('dialog[open]');
+    if (!journal.open || !journal.querySelector('video')) pauseIndice = null;
+    const figer = pauseIndice ?? pause;
     bureau.classList.toggle('en-pause', !jeuVisible);
     for (const video of document.querySelectorAll('video.film')) {
       const parent = video.parentElement;
@@ -71,16 +76,21 @@ const cinematheque = (() => {
       let visible = jeuVisible && auJeu;
       if (parent === ecran) visible = salle.open && !document.hidden;
       if (parent === horizon) visible = vol.open && !vol.classList.contains('suspendu') && !document.hidden;
-      lecture(video, visible && !pause);
+      if (journal.contains(video)) lecture(video, journal.open && !document.hidden && !figer);
+      else lecture(video, visible && !pause);
     }
     const action = pause ? tr('Play films', 'Lire les films') : tr('Pause films', 'Mettre les films en pause');
     bouton.setAttribute('aria-label', action);
     bouton.title = `${action} (P)`;
     bouton.firstElementChild.className = `icone ${pause ? 'lire' : 'pause'}`;
+    journal.classList.toggle('image-fixe', figer);
+    const commande = journal.querySelector('[data-act="pause"]');
+    if (commande) commande.textContent = figer ? tr('Play', 'Lecture') : tr('Pause', 'Pause');
   }
 
   function basculer() {
-    pause = !pause;
+    if (journal.open) pauseIndice = !(pauseIndice ?? pause);
+    else pause = !pause;
     actualiser();
   }
 
@@ -129,6 +139,7 @@ const cinematheque = (() => {
     pellicule.children[selection].focus({ preventScroll: true });
   });
   salle.addEventListener('close', () => {
+    if (salle.open) return;
     liberer(ecran);
     ecran.replaceChildren();
   });
@@ -140,7 +151,13 @@ const cinematheque = (() => {
   document.addEventListener('visibilitychange', actualiser);
   reduction.addEventListener('change', () => {
     pause = reduction.matches;
+    pauseIndice = null;
     actualiser();
   });
-  return { affiche, creer, liberer, actualiser, basculer, basculerSalle };
+  function decouvrir(id) {
+    if (lieux.includes(id)) return;
+    lieux.push(id);
+    pellicule.replaceChildren();
+  }
+  return { affiche, creer, liberer, actualiser, basculer, basculerSalle, decouvrir };
 })();

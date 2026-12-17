@@ -15,7 +15,7 @@ const volPostal = (() => {
   const reduction = matchMedia('(prefers-reduced-motion: reduce)');
   const limite = 3;
   const total = 10;
-  const objectif = 7;
+  let objectif = 7;
   const touches = new Set();
   const borner = (n, min, max) => Math.max(min, Math.min(max, n));
   let billets = limite;
@@ -25,7 +25,10 @@ const volPostal = (() => {
   let passage, prises, serie, recordSerie, parfaits;
   let largeurPiste = 0, hauteurPiste = 0;
 
-  function recharger() { billets = limite; }
+  function recharger(niveau, reste = limite) {
+    objectif = routes.niveaux[niveau].objectif;
+    billets = reste;
+  }
 
   function afficherBillets(gagne = false) {
     const bouton = parId('ouvrir-vol');
@@ -75,9 +78,10 @@ const volPostal = (() => {
     image.src = cinematheque.affiche(paysage);
     horizon.replaceChildren(image, cinematheque.creer(paysage));
     vol.showModal();
+    sonorisation.contexte('ailes-du-vent');
     consigne('pret', tr('Fly for a hint', 'Vol bonus'),
-      tr('Pass through 7 of 10 rings. Hold the screen or Space to climb, release to dive. Blue rings move! Each takeoff costs one flight.',
-         'Traverse 7 anneaux sur 10. Maintiens le doigt ou Espace pour monter, relâche pour descendre. Les bleus bougent ! Chaque décollage coûte un vol.'),
+      tr(`Pass through ${objectif} of 10 rings. Hold the screen or Space to climb, release to dive. Blue rings move! Each takeoff costs one flight.`,
+         `Traverse ${objectif} anneaux sur 10. Maintiens le doigt ou Espace pour monter, relâche pour descendre. Les bleus bougent ! Chaque décollage coûte un vol.`),
       tr('Take off', 'Décoller'));
   }
 
@@ -94,8 +98,8 @@ const volPostal = (() => {
       if (i) instant += 1.62 - .068 * i;
       const sens = centre < .39 ? 1 : centre > .61 ? -1 : Math.random() < .5 ? -1 : 1;
       centre = borner(centre + sens * (.21 + Math.random() * .16), .19, .81);
-      const rayon = .14 - .0055 * i;
-      const amplitude = i < 3 ? 0 : .04 + .006 * (i - 3);
+      const rayon = .14 - .0055 * i + (objectif === 5 ? .027 : objectif === 8 ? -.012 : 0);
+      const amplitude = i < (objectif === 5 ? 6 : objectif === 8 ? 1 : 3) ? 0 : .04 + .006 * (i - 3);
       const cadre = document.createElement('div');
       cadre.className = amplitude ? 'anneau mobile' : 'anneau';
       cadre.style.height = `${rayon * 200}%`;
@@ -155,6 +159,7 @@ const volPostal = (() => {
     const stats = tr(`${prises}/${total} rings, ${parfaits} bullseyes. Best streak: ${recordSerie}.`, `${prises}/${total} anneaux, ${parfaits} en plein centre. Meilleure série : ${recordSerie}.`);
     const fermer = tr('Back to the letter', 'Retour à la lettre');
     if (prises >= objectif) {
+      document.dispatchEvent(new CustomEvent('vol-reussi', { detail: prises }));
       const ville = recompense();
       consigne('gagne', prises === total ? tr('Perfect flight!', 'Vol parfait !') : tr('Hint earned!', 'Indice gagné !'),
         `${stats} ${tr('Ruled out:', 'Ville écartée :')} ${ville}.`, fermer);
@@ -211,6 +216,7 @@ const volPostal = (() => {
       if (!billets) return;
       billets--;
       afficherBillets();
+      document.dispatchEvent(new Event('courrier-save'));
       passage = prises = serie = recordSerie = parfaits = temps = vitesse = 0;
       hauteur = .5;
       messager.classList.remove('serie');
@@ -227,8 +233,8 @@ const volPostal = (() => {
     piste.classList.toggle('precision', sansChrono.checked);
     parId('descendre').hidden = !sansChrono.checked;
     info.textContent = sansChrono.checked
-      ? tr('Hold ↑ or ↓ to fly. Release to freeze. Goal: 7 rings.', 'Maintiens ↑ ou ↓ pour voler. Relâche pour figer. Objectif : 7 anneaux.')
-      : tr('Hold to climb, release to dive. Goal: 7 rings.', 'Maintiens pour monter, relâche pour descendre. Objectif : 7 anneaux.');
+      ? tr(`Hold ↑ or ↓ to fly. Release to freeze. Goal: ${objectif} rings.`, `Maintiens ↑ ou ↓ pour voler. Relâche pour figer. Objectif : ${objectif} anneaux.`)
+      : tr(`Hold to climb, release to dive. Goal: ${objectif} rings.`, `Maintiens pour monter, relâche pour descendre. Objectif : ${objectif} anneaux.`);
     info.hidden = false;
     parId('monter').focus({ preventScroll: true });
     cinematheque.actualiser();
@@ -277,14 +283,16 @@ const volPostal = (() => {
     sansChrono.checked = true;
   });
   vol.addEventListener('close', () => {
+    if (vol.open) return;
     arreter();
     etat = 'ferme';
     parcours = [];
     cinematheque.liberer(horizon);
+    sonorisation.contexte();
     horizon.replaceChildren();
     pieces.replaceChildren();
     jalons.replaceChildren();
     if (parId('ouvrir-vol').disabled) document.querySelector('.destination:enabled')?.focus({ preventScroll: true });
   });
-  return { ouvrir, recharger, afficherBillets };
+  return { ouvrir, recharger, afficherBillets, get billets() { return billets; } };
 })();

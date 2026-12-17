@@ -16,11 +16,40 @@
 
 A goblin spilled ale on the mail at the Dalaran Post Office. The addresses are gone, but the letters survived. A tram ride, a frozen beard or a few webbed footprints might be all you need to find the right city.
 
-**Drag the wax seal onto one of three moving postcards**, or tap a card to send the letter. The window reveals the destination, and the postmaster shares a little of its history.
+**Drag the wax seal onto a moving postcard**, or tap a card to send the letter. The window reveals the destination, and the postmaster shares a little of its history.
 
 <a href="media/desk-en.webp"><img src="media/desk-en.webp" width="100%" alt="The English game board: a parchment letter, its red wax seal and three animated destination cards under the window."></a>
 
 Each route takes you to **16 cities**. Every correct delivery earns one point, even with a hint. Find out your rank at the end and reopen any letter to see what you missed. Play four routes in the same tab to read all **64 letters** without repeats.
+
+## The 17th Letter
+
+*“If you’re reading this, I missed the last airship.”* Pip Copperwing has disappeared. A torn envelope lies beside the candle on your desk.
+
+Press <kbd>J</kbd> and bring the scrap to the candle. At stops **4, 8 and 12**, a sender points you to a short film in the Barrens. Watch for the mark that fits the riddle. You can pause the scene or return later. Even a wrong delivery moves the investigation forward.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="media/quest/ink-en.webp"><img src="media/quest/ink-en.webp" alt="Pip’s torn envelope next to the candle."></a><br><b>Reveal the ink</b></td>
+    <td width="50%" align="center"><a href="media/quest/atlas-en.webp"><img src="media/quest/atlas-en.webp" alt="The illustrated postal atlas with a route drawn between the cities."></a><br><b>Trace your route</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="media/quest/chart-en.webp"><img src="media/quest/chart-en.webp" alt="Nine scattered pieces of the Barrens chart."></a><br><b>Rebuild the chart</b></td>
+    <td align="center"><a href="media/quest/vault-en.webp"><img src="media/quest/vault-en.webp" alt="The chest and its three brass wheels with engraved symbols."></a><br><b>Decipher the vault</b></td>
+  </tr>
+</table>
+
+The **postal atlas** follows your journey. A second map, pieced together from scraps, tells you how to read the marks. Finish the route and solve the vault to choose **one of three endings**. Each unlocks a film and a reward. Your passport holds city stamps, secret honors and keepsakes, including two animated companions.
+
+### Choose your challenge
+
+Select the difficulty beside **Passport**. Starting a new route replaces your current investigation, not your collection.
+
+| Route | Cities to choose from | Slalom goal | The secret chart and vault |
+| :--- | :---: | :---: | :--- |
+| **Apprentice** | 2 | 5/10 | Named marks, four pieces, independent wheels |
+| **Courier** | 3 | 7/10 | Riddles, six pieces, two linked wheels |
+| **Mythic** | 4 | 8/10 | Five marks per scene, nine rotating pieces, a shifted cipher and three interlocked wheels |
 
 ## Three flights to save the mail
 
@@ -33,11 +62,11 @@ Stuck between two cities? Press <kbd>F</kbd> to try **Sky Slalom**. Hold <kbd>Sp
   </picture>
 </p>
 
-Pass through **7 of 10 rings** to rule out one wrong city. You have **3 flights** for the full route. Every takeoff counts, including retries. Reading the instructions and resuming a paused flight are free. In *No timer* mode, release the controls to freeze the flight.
+Meet your route’s target to rule out one wrong city. You have **3 flights** for the full route. Every takeoff counts, including retries. Reading the instructions and resuming a paused flight are free. In *No timer* mode, release the controls to freeze the flight.
 
 ## A window onto Azeroth
 
-Press <kbd>V</kbd> to put the mail aside and explore **17 animated landscapes**. Use the arrow keys or the filmstrip to travel between them. <kbd>Esc</kbd> brings you back to the same letter.
+Press <kbd>V</kbd> to explore **17 animated landscapes**. Three clue scenes and three endings bring the collection to **23 films**. Use the arrow keys or the filmstrip to travel between them. <kbd>Esc</kbd> brings you back to the same letter.
 
 <p align="center">
   <a href="media/gallery-en.webp"><img src="media/gallery-en.webp" width="76%" alt="The floating city of Dalaran in the scenery viewer."></a>
@@ -67,14 +96,16 @@ Press <kbd>V</kbd> to put the mail aside and explore **17 animated landscapes**.
 
 | At the post office | Controls |
 | :--- | :--- |
-| Choose a city | <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>, click, tap or drag the seal |
+| Choose a city | <kbd>1</kbd> to <kbd>4</kbd>, click, tap or drag the seal |
+| Open the mystery, atlas or passport | <kbd>J</kbd> · <kbd>A</kbd> · <kbd>B</kbd> |
+| Rebuild the chart | Drag or select two pieces. On Mythic, select a piece and press <kbd>R</kbd> to rotate it. |
 | Continue after answering | <kbd>Enter</kbd> or **Next letter** |
 | Fly | <kbd>F</kbd> to open the flight, <kbd>↑</kbd> to climb and <kbd>↓</kbd> to dive |
 | Pause or resume a flight or the films | <kbd>P</kbd> |
-| Listen to *La Veille des coursiers* | <kbd>M</kbd> for sound; adjust music and effects separately in the guide |
+| Listen to the four original scores | <kbd>M</kbd> for sound. Let the score follow your adventure, or choose one track in the guide. |
 | Switch languages | **FR** or **EN** beside the score, without losing your place |
 
-**Offline:** download the repository, unzip it and open [`docs/index.html`](docs/index.html) in your browser. Keep the `docs` folder together. No server, API key or installation needed. Your browser saves your best score and language preference.
+**Offline:** download the repository, unzip it and open [`docs/index.html`](docs/index.html) in your browser. Keep the `docs` folder together. No server, API key or installation needed. The route, mystery, passport, language and best scores are saved in your browser when storage is available. A flight already in progress counts as spent if you leave.
 
 <p align="center"><img src="media/seal.png" width="310" alt=""></p>
 
